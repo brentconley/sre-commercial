@@ -1,4 +1,4 @@
-// Static site builder for SRE Commercial. Run: node src/build.mjs
+// Static site builder for Solutions Commercial Team at eXp Realty. Run: node src/build.mjs
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,6 +10,7 @@ const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "site.config.json"), "utf
 const cities = JSON.parse(fs.readFileSync(path.join(ROOT, "data/cities.json"), "utf8"));
 const cityBySlug = Object.fromEntries(cities.map(c => [c.slug, c]));
 const SITE = cfg.siteUrl.replace(/\/$/, "");
+const BRAND = `${cfg.siteName} at ${cfg.brokerage}`; // e.g. "Solutions Commercial Team at eXp Realty"
 const BASE = (process.env.PREVIEW ? "" : process.env.BASE_PATH ?? new URL(cfg.siteUrl).pathname).replace(/\/$/, ""); // sub-path when hosted at user.github.io/repo
 
 // ---------- helpers ----------
@@ -39,7 +40,7 @@ const posts = fs.existsSync(path.join(ROOT, "content/posts"))
 const org = {
   "@type": ["RealEstateAgent", "LocalBusiness"],
   "@id": SITE + "/#org",
-  name: `${cfg.siteName} | ${cfg.brokerage}`,
+  name: BRAND,
   alternateName: cfg.siteName,
   url: SITE + "/",
   telephone: "+1-" + cfg.agent.phone,
@@ -54,10 +55,10 @@ const org = {
 };
 
 const markSvg = `<svg class="mark" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" fill="#2E7A6F"/><path d="M0 10H30M0 20H30M10 0V30M20 0V30" stroke="#E8EBEA" stroke-width="1.5"/><rect x="10" y="10" width="10" height="10" fill="#C6D157"/></svg>`;
-const lockup = `<a class="lockup" href="${u("/")}" aria-label="${esc(cfg.siteName)}, ${esc(cfg.brokerage)} — home">${markSvg}<span>${esc(cfg.siteName)}</span><span class="div" aria-hidden="true"></span><span class="brk">${esc(cfg.brokerage)}</span></a>`;
+const lockup = `<a class="lockup" href="${u("/")}" aria-label="${esc(BRAND)}, home">${markSvg}<span class="team">${esc(cfg.siteName)}</span><span class="brk"><span class="at">at</span> ${esc(cfg.brokerage)}</span></a>`;
 
 function layout({ title, description, canonical, body, schema = [], current = "", ogType = "website" }) {
-  const fullTitle = title.includes(cfg.siteName) ? title : `${title} | ${cfg.siteName}, ${cfg.brokerage}`;
+  const fullTitle = title.includes(cfg.siteName) ? title : `${title} | ${BRAND}`;
   const nav = [["/markets/", "Markets"], ["/blog/", "Insights"], ["/about/", "About"], ["/contact/", "Contact"]]
     .map(([h, l]) => `<a href="${u(h)}"${current === h ? ' aria-current="page"' : ""}>${l}</a>`).join("");
   return `<!doctype html>
@@ -70,7 +71,7 @@ function layout({ title, description, canonical, body, schema = [], current = ""
 <link rel="canonical" href="${esc(abs(canonical))}">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <meta name="geo.region" content="US-AZ"><meta name="geo.placename" content="Phoenix Metro, Arizona">
-<meta property="og:type" content="${ogType}"><meta property="og:title" content="${esc(fullTitle)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(abs(canonical))}"><meta property="og:site_name" content="${esc(cfg.siteName)} | ${esc(cfg.brokerage)}">${hasOg ? `<meta property="og:image" content="${SITE}/assets/og.png">` : ""}
+<meta property="og:type" content="${ogType}"><meta property="og:title" content="${esc(fullTitle)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(abs(canonical))}"><meta property="og:site_name" content="${esc(BRAND)}">${hasOg ? `<meta property="og:image" content="${SITE}/assets/og.png">` : ""}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${u("/assets/favicon.svg")}" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="${esc(cfg.siteName)} Insights" href="${u("/feed.xml")}">
@@ -85,12 +86,12 @@ ${ld({ "@context": "https://schema.org", "@graph": [org, { "@type": "WebSite", "
 <main id="main">${body}</main>
 <footer class="site-foot"><div class="wrap">
 <div class="foot-grid">
-<div>${lockup}<p style="margin-top:1rem">${esc(cfg.siteName)} is a commercial real estate team brokered by ${esc(cfg.brokerage)}.</p>
+<div>${lockup}<p style="margin-top:1rem">Commercial real estate across Phoenix and the East Valley. All brokerage services are provided through ${esc(cfg.brokerage)}.</p>
 <p>${esc(cfg.agent.name)}, ${esc(cfg.agent.title)}<br><a href="${telHref}">${esc(cfg.agent.phone)}</a>${cfg.agent.email ? `<br><a href="mailto:${esc(cfg.agent.email)}">${esc(cfg.agent.email)}</a>` : ""}<br>${esc(cfg.office.street)}, ${esc(cfg.office.city)}, ${cfg.office.state} ${cfg.office.zip}</p></div>
 <div><h3>Markets</h3><ul>${cities.map(c => `<li><a href="${u(`/markets/${c.slug}/`)}">${esc(c.name)}</a></li>`).join("")}</ul></div>
 <div><h3>Site</h3><ul><li><a href="${u("/blog/")}">Market insights</a></li><li><a href="${u("/about/")}">About the team</a></li><li><a href="${u("/contact/")}">Contact</a></li><li><a href="${u("/feed.xml")}">RSS feed</a></li></ul></div>
 </div>
-<p class="legal">© ${new Date().getFullYear()} ${esc(cfg.siteName)}. All real estate services provided through ${esc(cfg.brokerage)}. ${esc(cfg.siteName)} is a team within ${esc(cfg.brokerage)}, not a separate brokerage. Market commentary is general information, not legal, tax or investment advice. Equal Housing Opportunity.</p>
+<p class="legal">© ${new Date().getFullYear()} ${esc(cfg.siteName)}. All real estate services provided through ${esc(cfg.brokerage)}. ${esc(cfg.siteName)} operates within ${esc(cfg.brokerage)} and is not a separate brokerage. Market commentary is general information, not legal, tax or investment advice. Equal Housing Opportunity.</p>
 </div></footer>
 </body></html>`;
 }
@@ -112,7 +113,7 @@ function heroMap() {
   const nodes = cities.map((c, i) => `<a class="node" href="${u(`/markets/${c.slug}/`)}" style="animation-delay:${120 + i * 70}ms" aria-label="${esc(c.name)} commercial real estate">
 <circle class="halo" cx="${c.map.x}" cy="${c.map.y}" r="22"/><circle cx="${c.map.x}" cy="${c.map.y}" r="9"/>${(() => { const L = c.map.label || "right"; const [tx, ty, a] = L === "left" ? [c.map.x - 15, c.map.y + 5, "end"] : L === "below" ? [c.map.x, c.map.y + 30, "middle"] : [c.map.x + 15, c.map.y - 12, "start"]; return `<text x="${tx}" y="${ty}" text-anchor="${a}">${esc(c.name)}</text>`; })()}</a>`).join("");
   return `<figure style="margin:0"><svg class="grid-map" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="mapt">
-<title id="mapt">Map of the eight markets SRE Commercial covers, set on the Phoenix area's one-mile road grid</title>
+<title id="mapt">Map of the eight markets ${esc(cfg.siteName)} covers, set on the Phoenix area's one-mile road grid</title>
 ${grid}${fw}
 <g class="hq"><rect x="296" y="156" width="10" height="10"/><text x="290" y="165" text-anchor="end">Our office, Camelback Rd</text></g>
 ${nodes}</svg><figcaption class="map-cap">Every square is one mile of the Valley's road grid. Select a market to see what we cover there.</figcaption></figure>`;
@@ -137,14 +138,14 @@ const hasOg = fs.existsSync(path.join(OUT, "assets/og.png"));
 
 // Home
 write("index.html", layout({
-  title: `${cfg.siteName} | Commercial Real Estate in Phoenix, Scottsdale & the East Valley | ${cfg.brokerage}`,
-  description: `${cfg.siteName}, brokered by ${cfg.brokerage}, helps tenants, landlords, buyers and investors with office, industrial, retail and land in Phoenix, Scottsdale, Tempe, Mesa, Chandler, Gilbert, Queen Creek and San Tan Valley.`,
+  title: `${BRAND} | Commercial Real Estate in Phoenix & the East Valley`,
+  description: `${BRAND} helps tenants, landlords, buyers and investors with office, industrial, retail and land in Phoenix, Scottsdale, Tempe, Mesa, Chandler, Gilbert, Queen Creek and San Tan Valley.`,
   canonical: "/",
   body: `<section class="hero"><div class="wrap"><div>
 <h1>Commercial property across Phoenix and the East Valley</h1>
 <p class="lede">Office, industrial, retail and land in eight markets, from Scottsdale Airpark to the SR-24 corridor. We represent tenants, landlords, buyers and investors.</p>
 <div class="ctas"><a class="btn" href="${telHref}">Call ${esc(cfg.agent.name.split(" ")[0])} at ${esc(cfg.agent.phone)}</a><a class="btn ghost" href="${u("/blog/")}">Read market insights</a></div>
-<p class="brokered">${esc(cfg.siteName)} is a team brokered by <strong>${esc(cfg.brokerage)}</strong>.</p>
+<p class="brokered">Brokerage services provided through <strong>${esc(cfg.brokerage)}</strong>.</p>
 </div>${heroMap()}</div></section>
 <section class="section"><div class="wrap">
 <div class="section-head"><h2>Markets we cover</h2><p>Each market page lists the corridors we watch and the latest analysis for that city.</p></div>
@@ -180,7 +181,7 @@ write("markets/index.html", layout({
 for (const c of cities) {
   const cityPosts = posts.filter(p => p.city === c.slug);
   const faqs = [
-    { q: `Who can help me lease or buy commercial property in ${c.name}, AZ?`, a: `${cfg.siteName}, a commercial real estate team brokered by ${cfg.brokerage}, works with tenants, landlords, buyers and investors in ${c.name}. Call ${cfg.agent.name} at ${cfg.agent.phone}.` },
+    { q: `Who can help me lease or buy commercial property in ${c.name}, AZ?`, a: `${BRAND} works with tenants, landlords, buyers and investors in ${c.name}. Call ${cfg.agent.name} at ${cfg.agent.phone}.` },
     { q: `What types of commercial property does ${cfg.siteName} handle in ${c.name}?`, a: `In ${c.name} we focus on ${c.propertyFocus.join(", ")} property, for both leasing and sales.` },
     { q: `Which parts of ${c.name} do you cover?`, a: `All of ${c.name}, with close attention to ${c.corridors.slice(0, 4).join(", ")}.` },
     { q: `How do I start a commercial space search in ${c.name}?`, a: `Share your size range, use, budget and move-in date. We'll send a list of matching ${c.name} options, including off-market space, and set up tours.` }
@@ -188,7 +189,7 @@ for (const c of cities) {
   const trail = [["/", "Home"], ["/markets/", "Markets"], [`/markets/${c.slug}/`, c.name]];
   write(`markets/${c.slug}/index.html`, layout({
     title: `${c.name} AZ Commercial Real Estate | Office, Industrial & Retail`,
-    description: `${c.name}, Arizona commercial real estate: ${c.propertyFocus.join(", ")} leasing and sales with ${cfg.siteName}, brokered by ${cfg.brokerage}. Corridors include ${c.corridors.slice(0, 3).join(", ")}.`,
+    description: `${c.name}, Arizona commercial real estate: ${c.propertyFocus.join(", ")} leasing and sales with ${BRAND}. Corridors include ${c.corridors.slice(0, 3).join(", ")}.`,
     canonical: `/markets/${c.slug}/`, current: "/markets/",
     schema: [crumbLd(trail), faqLd(faqs), { "@type": "Service", serviceType: "Commercial real estate brokerage", provider: { "@id": SITE + "/#org" }, areaServed: { "@type": "City", name: `${c.name}, AZ`, containedInPlace: { "@type": "AdministrativeArea", name: c.county } } }],
     body: `<section class="page-head"><div class="wrap">${crumbs(trail)}<h1>${esc(c.name)} commercial real estate</h1><p class="lede">${esc(c.summary)}</p></div></section>
@@ -196,7 +197,7 @@ for (const c of cities) {
 <div><h2>What we cover in ${esc(c.name)}</h2><p>We help with ${c.propertyFocus.map(esc).join(", ")} property in ${esc(c.name)}, for leasing and for sales. Here are the corridors we watch most closely.</p>
 <ul class="corridors">${c.corridors.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
 ${faqHtml(faqs)}</div>
-<aside><h2>Talk to us about ${esc(c.name)}</h2><p>${esc(cfg.agent.name)}, ${esc(cfg.agent.title)}<br>${esc(cfg.siteName)} | ${esc(cfg.brokerage)}</p><p><a class="big-phone" href="${telHref}">${esc(cfg.agent.phone)}</a></p><p><a class="btn" href="${u("/contact/")}">Send your requirements</a></p></aside>
+<aside><h2>Talk to us about ${esc(c.name)}</h2><p>${esc(cfg.agent.name)}, ${esc(cfg.agent.title)}<br>${esc(BRAND)}</p><p><a class="big-phone" href="${telHref}">${esc(cfg.agent.phone)}</a></p><p><a class="btn" href="${u("/contact/")}">Send your requirements</a></p></aside>
 </div></section>
 <section class="section" style="padding-top:0"><div class="wrap"><div class="section-head"><h2>${esc(c.name)} market insights</h2></div>${postList(cityPosts.slice(0, 9))}</div></section>
 ${ctaBand(c.name)}`
@@ -248,7 +249,7 @@ ${p.keyTakeaways?.length ? `<h2 style="font-size:1.3rem">Key takeaways</h2><ul c
 <div class="prose">${marked.parse(p.bodyMarkdown)}</div>
 ${p.faqs?.length ? faqHtml(p.faqs) : ""}
 ${p.source?.url ? `<p class="source">This analysis was prompted by reporting from ${esc(p.source.publisher || "an outside source")}: <a href="${esc(p.source.url)}" rel="nofollow noopener" target="_blank">${esc(p.source.title)}</a>. The commentary above is our own.</p>` : ""}
-<div class="author"><div class="mono" aria-hidden="true">${esc(cfg.agent.name.split(" ").map(s => s[0]).join(""))}</div><div><p><strong>${esc(cfg.agent.name)}</strong>, ${esc(cfg.agent.title)}, ${esc(cfg.siteName)} | ${esc(cfg.brokerage)}</p><p>Commercial real estate across Phoenix and the East Valley. <a href="${telHref}">${esc(cfg.agent.phone)}</a></p></div></div>
+<div class="author"><div class="mono" aria-hidden="true">${esc(cfg.agent.name.split(" ").map(s => s[0]).join(""))}</div><div><p><strong>${esc(cfg.agent.name)}</strong>, ${esc(cfg.agent.title)}, ${esc(BRAND)}</p><p>Commercial real estate across Phoenix and the East Valley. <a href="${telHref}">${esc(cfg.agent.phone)}</a></p></div></div>
 </article></div>
 ${related.length ? `<section class="section"><div class="wrap"><div class="section-head"><h2>Related insights</h2></div>${postList(related)}</div></section>` : ""}
 ${ctaBand(c?.name)}`
@@ -257,7 +258,7 @@ ${ctaBand(c?.name)}`
 
 // About
 write("about/index.html", layout({
-  title: "About SRE Commercial", description: `${cfg.siteName} is a commercial real estate team brokered by ${cfg.brokerage}, led by ${cfg.agent.name}, ${cfg.agent.title}, serving metro Phoenix and the East Valley.`,
+  title: `About ${BRAND}`, description: `${BRAND} is a commercial real estate team led by ${cfg.agent.name}, ${cfg.agent.title}, serving metro Phoenix and the East Valley.`,
   canonical: "/about/", current: "/about/", schema: [crumbLd([["/", "Home"], ["/about/", "About"]])],
   body: `<section class="page-head"><div class="wrap">${crumbs([["/", "Home"], ["/about/", "About"]])}<h1>About ${esc(cfg.siteName)}</h1><p class="lede">A commercial real estate team brokered by ${esc(cfg.brokerage)}, based on Camelback Road in Scottsdale.</p></div></section>
 <section class="section"><div class="wrap two"><div class="prose">
@@ -270,11 +271,11 @@ write("about/index.html", layout({
 // Contact
 const formAction = cfg.formEndpoint || "";
 write("contact/index.html", layout({
-  title: "Contact SRE Commercial", description: `Contact ${cfg.agent.name} at ${cfg.siteName} | ${cfg.brokerage} about commercial space in Phoenix and the East Valley. Call ${cfg.agent.phone}.`,
+  title: `Contact ${BRAND}`, description: `Contact ${cfg.agent.name}, ${BRAND}, about commercial space in Phoenix and the East Valley. Call ${cfg.agent.phone}.`,
   canonical: "/contact/", current: "/contact/", schema: [crumbLd([["/", "Home"], ["/contact/", "Contact"]])],
   body: `<section class="page-head"><div class="wrap">${crumbs([["/", "Home"], ["/contact/", "Contact"]])}<h1>Tell us what you need</h1><p class="lede">The fastest way to reach us is a phone call. You can also send your requirements below.</p></div></section>
 <section class="section"><div class="wrap contact-grid">
-<div><p><a class="big-phone" href="${telHref}">${esc(cfg.agent.phone)}</a></p><p>${esc(cfg.agent.name)}, ${esc(cfg.agent.title)}<br>${esc(cfg.siteName)} | ${esc(cfg.brokerage)}<br>${esc(cfg.office.street)}, ${esc(cfg.office.city)}, ${cfg.office.state} ${cfg.office.zip}</p></div>
+<div><p><a class="big-phone" href="${telHref}">${esc(cfg.agent.phone)}</a></p><p>${esc(cfg.agent.name)}, ${esc(cfg.agent.title)}<br>${esc(BRAND)}<br>${esc(cfg.office.street)}, ${esc(cfg.office.city)}, ${cfg.office.state} ${cfg.office.zip}</p></div>
 <form ${formAction ? `action="${esc(formAction)}" method="POST"` : `onsubmit="event.preventDefault();this.querySelector('.form-note').textContent='Online requests are not connected yet. Please call ${esc(cfg.agent.phone)}.'"`}>
 <label for="n">Name</label><input id="n" name="name" autocomplete="name" required>
 <label for="p">Phone</label><input id="p" name="phone" type="tel" autocomplete="tel" required>
@@ -295,7 +296,7 @@ const urls = ["/", "/markets/", "/blog/", "/about/", "/contact/", ...cities.map(
 const lastmod = p => { const post = posts.find(x => `/blog/${x.slug}/` === p); return (post ? post.updated || post.date : new Date().toISOString()).slice(0, 10); };
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(p => `<url><loc>${abs(p)}</loc><lastmod>${lastmod(p)}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 write("robots.txt", `# Search engines and AI assistants are welcome\nUser-agent: *\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Applebot-Extended\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
-write("llms.txt", `# ${cfg.siteName} | ${cfg.brokerage}\n\n> ${cfg.siteName} is a commercial real estate team brokered by ${cfg.brokerage}, led by ${cfg.agent.name} (${cfg.agent.title}), phone ${cfg.agent.phone}, office at ${cfg.office.street}, ${cfg.office.city}, ${cfg.office.state} ${cfg.office.zip}. It serves tenants, landlords, buyers and investors in office, industrial, retail, medical office and land in ${cities.map(c => c.name).join(", ")}, Arizona.\n\n## Markets\n${cities.map(c => `- [${c.name} commercial real estate](${abs(`/markets/${c.slug}/`)}): ${c.summary}`).join("\n")}\n\n## Recent insights\n${posts.slice(0, 30).map(p => `- [${p.title}](${abs(`/blog/${p.slug}/`)}): ${p.quickAnswer}`).join("\n")}\n\n## Contact\n- [Contact page](${abs("/contact/")})\n`);
+write("llms.txt", `# ${BRAND}\n\n> ${BRAND} is a commercial real estate team led by ${cfg.agent.name} (${cfg.agent.title}), phone ${cfg.agent.phone}, office at ${cfg.office.street}, ${cfg.office.city}, ${cfg.office.state} ${cfg.office.zip}. It serves tenants, landlords, buyers and investors in office, industrial, retail, medical office and land in ${cities.map(c => c.name).join(", ")}, Arizona.\n\n## Markets\n${cities.map(c => `- [${c.name} commercial real estate](${abs(`/markets/${c.slug}/`)}): ${c.summary}`).join("\n")}\n\n## Recent insights\n${posts.slice(0, 30).map(p => `- [${p.title}](${abs(`/blog/${p.slug}/`)}): ${p.quickAnswer}`).join("\n")}\n\n## Contact\n- [Contact page](${abs("/contact/")})\n`);
 write("feed.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${esc(cfg.siteName)} Market Insights</title><link>${SITE}/blog/</link><description>Commercial real estate analysis for Phoenix and the East Valley</description>\n${posts.slice(0, 30).map(p => `<item><title>${esc(p.title)}</title><link>${abs(`/blog/${p.slug}/`)}</link><guid>${abs(`/blog/${p.slug}/`)}</guid><pubDate>${new Date(p.date).toUTCString()}</pubDate><description>${esc(p.metaDescription)}</description></item>`).join("\n")}\n</channel></rss>\n`);
 if (cfg.customDomain) write("CNAME", cfg.customDomain + "\n");
 write(".nojekyll", "");

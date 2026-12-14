@@ -1,4 +1,4 @@
-/* SRE Commercial — oxidized copper on concrete, drawn from the Valley's mile grid */
+/* Solutions Commercial Team — oxidized copper on concrete, drawn from the Valley's mile grid */
 :root{
   --basalt:#23272B;
   --basalt-2:#4A5157;
@@ -34,8 +34,9 @@ p{margin:0 0 var(--s2)}
 /* Header lockup: team and brokerage at equal size per ADRE guidance */
 .site-head{background:var(--slab);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 .site-head .wrap{display:flex;align-items:center;gap:var(--s3);min-height:72px;flex-wrap:wrap}
-.lockup{display:flex;align-items:center;gap:.75rem;text-decoration:none;color:var(--basalt);font-size:1.25rem;font-weight:800;font-variation-settings:"wdth" 120;white-space:nowrap}
-.lockup .mark{width:30px;height:30px}
+.lockup{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;text-decoration:none;color:var(--basalt);font-size:1.25rem;font-weight:800;font-variation-settings:"wdth" 120;white-space:nowrap}
+.lockup .mark{width:30px;height:30px;margin-right:.35rem}
+.lockup .at{font-weight:500}
 .lockup .div{width:1px;height:26px;background:var(--basalt-2)}
 .lockup .brk{font-weight:800}
 .nav{display:flex;gap:var(--s3);margin-left:auto;align-items:center;flex-wrap:wrap}
@@ -167,5 +168,5 @@ form input,form select,form textarea{width:100%;padding:.75rem;border:1px solid 
 @media (max-width:600px){
   .services,.posts{grid-template-columns:1fr}
   .nav{gap:var(--s2);margin-left:0;width:100%;padding-bottom:.6rem}
-  .lockup{font-size:1.05rem}
+  .lockup{font-size:1rem}
 }

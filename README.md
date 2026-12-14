@@ -1,6 +1,6 @@
-# SRE Commercial website
+# Solutions Commercial Team website
 
-A fast static website for SRE Commercial (brokered by eXp Realty) with a blog that writes and publishes a new local market insight every morning.
+A fast static website for Solutions Commercial Team (brokered by eXp Realty) with a blog that writes and publishes a new local market insight every morning.
 
 ## What's included
 
@@ -24,7 +24,7 @@ A fast static website for SRE Commercial (brokered by eXp Realty) with a blog th
 
 ## Setup
 
-Already done: the code is in the `brentconley/sre-commercial` GitHub repository, GitHub Pages is on, and the site deploys at https://brentconley.github.io/sre-commercial/ until your domain is connected.
+Already done: the code is in the `brentconley/sre-commercial` GitHub repository, GitHub Pages is on, and the site is live at https://www.solutionscommercial.com (GoDaddy DNS points the domain at GitHub Pages).
 
 ### 1. Add an AI key (starts the daily posts)
 Until a key is added, the daily run still redeploys the site but skips writing a post.
@@ -62,6 +62,6 @@ Delete any existing **A record for @** or **CNAME for www** that points to GoDad
 
 ## Compliance notes
 
-- Arizona rule A.A.C. R4-28-502(E) requires the employing broker's name to appear in a clear and prominent manner in all advertising. ADRE guidance says team ads should show the broker's name consistent in size with the team name. The header, footer, social image and schema show **SRE Commercial | eXp Realty** at equal size. Have your eXp designated broker sign off before launch.
+- Arizona rule A.A.C. R4-28-502(E) requires the employing broker's name to appear in a clear and prominent manner in all advertising. ADRE guidance says team ads should show the broker's name consistent in size with the team name. The header, footer, social image and schema show **Solutions Commercial Team at eXp Realty** at equal size. Have your eXp designated broker sign off before launch.
 - Every post carries the brokerage, an author line, a source link and a not-advice disclaimer in the footer.
 - Skim posts now and then. The AI is told not to invent numbers, but you are still the publisher.

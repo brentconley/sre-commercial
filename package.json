@@ -1,7 +1,7 @@
 {
   "name": "sre-commercial",
   "version": "1.0.0",
-  "description": "SRE Commercial website and daily market insights",
+  "description": "Solutions Commercial Team website and daily market insights",
   "scripts": {
     "build": "node src/build.mjs",
     "post": "node scripts/generate-post.mjs",

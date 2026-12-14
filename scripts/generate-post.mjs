@@ -42,7 +42,7 @@ const parser = new XMLParser({ ignoreAttributes: false });
 const strip = s => String(s ?? "").replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/gi, " ").replace(/\s+/g, " ").trim();
 async function readFeed(f) {
   try {
-    const res = await fetch(f.url, { headers: { "User-Agent": "SRECommercialBot/1.0 (+" + cfg.siteUrl + ")" }, signal: AbortSignal.timeout(15000) });
+    const res = await fetch(f.url, { headers: { "User-Agent": "SolutionsCommercialBot/1.0 (+" + cfg.siteUrl + ")" }, signal: AbortSignal.timeout(15000) });
     if (!res.ok) throw new Error(res.status);
     const x = parser.parse(await res.text());
     const items = x?.rss?.channel?.item || x?.feed?.entry || [];
@@ -80,7 +80,7 @@ console.log(story ? `Story: ${story.title} (${story.score.toFixed(1)})` : "No fi
 // ---------- 3. Write ----------
 const recent = fs.readdirSync(POSTS).filter(f => f.endsWith(".json")).sort().slice(-40).map(f => JSON.parse(fs.readFileSync(path.join(POSTS, f), "utf8")).title);
 
-const system = `You write market commentary for ${cfg.siteName}, a commercial real estate team brokered by ${cfg.brokerage} in metro Phoenix, led by ${cfg.agent.name}, ${cfg.agent.title}. Your readers are business owners, tenants, landlords and investors.
+const system = `You write market commentary for ${cfg.siteName} at ${cfg.brokerage}, a commercial real estate team in metro Phoenix, led by ${cfg.agent.name}, ${cfg.agent.title}. Your readers are business owners, tenants, landlords and investors.
 
 Rules you must follow:
 - Write ORIGINAL analysis. Do not copy, closely paraphrase or restructure the source article. Use it only as a starting point; at most one short quotation under 15 words, attributed.
@@ -88,7 +88,7 @@ Rules you must follow:
 - Only describe local places using the city facts provided or widely known geography. If unsure, leave it out.
 - Make the article genuinely useful for a ${city.name} reader: what the news means locally, what to watch, and practical steps.
 - Optimise for local SEO and answer engines: put the city name and property type in the title and first paragraph, use question-style H2 headings where natural, write a direct 2-3 sentence quick answer, and write FAQs that a person might ask a voice assistant or AI search tool.
-- Mention ${cfg.siteName} and ${cfg.brokerage} together, once, near the end, in a short "How we help" section. No hype, no superlatives, no guarantees.
+- Mention "${cfg.siteName} at ${cfg.brokerage}" once, near the end, in a short "How we help" section. No hype, no superlatives, no guarantees.
 - Plain American English, active voice, short paragraphs. 850-1200 words in bodyMarkdown. Use Markdown H2/H3 headings and lists; do not include an H1.
 - This is general information, not legal, tax or investment advice.
 - Avoid repeating these recent titles: ${recent.slice(-15).join(" | ") || "none"}.
@@ -100,7 +100,7 @@ metaDescription (140-158 chars),
 quickAnswer (2-3 sentences that directly answer the main question),
 keyTakeaways (array of 3-5 sentences),
 bodyMarkdown (string),
-faqs (array of 3-5 {"q","a"}; answers 1-3 sentences; the last one asks who can help in ${city.name} and answers with ${cfg.siteName}, brokered by ${cfg.brokerage}, ${cfg.agent.name}, ${cfg.agent.phone}),
+faqs (array of 3-5 {"q","a"}; answers 1-3 sentences; the last one asks who can help in ${city.name} and answers with ${cfg.siteName} at ${cfg.brokerage}, ${cfg.agent.name}, ${cfg.agent.phone}),
 keywords (array of 5-8 local search phrases).`;
 
 const cityFacts = `City: ${city.name}, Arizona (${city.county})
