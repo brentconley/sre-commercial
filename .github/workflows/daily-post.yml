@@ -1,0 +1,91 @@
+name: Daily post and deploy
+
+on:
+  schedule:
+    - cron: "23 13 * * *"   # 6:23 AM Arizona time, every day
+  workflow_dispatch:
+    inputs:
+      city:
+        description: "Optional city slug to write about (e.g. mesa)"
+        required: false
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      HAS_AI_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' || secrets.OPENAI_API_KEY != '' || vars.AI_PROVIDER == 'mock' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up git identity
+        run: |
+          git config user.name "SRE Commercial Bot"
+          git config user.email "bot@users.noreply.github.com"
+
+      # One-time: unpacks the starter files from bootstrap.json, then deletes it.
+      - name: Unpack starter files
+        if: hashFiles('bootstrap.json') != ''
+        run: |
+          node -e '
+            const fs = require("fs"), path = require("path");
+            const files = JSON.parse(fs.readFileSync("bootstrap.json", "utf8"));
+            for (const [p, c] of Object.entries(files)) { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, c); }
+            console.log("Unpacked " + Object.keys(files).length + " files");'
+          git rm -q bootstrap.json
+          git add -A
+          git commit -m "Unpack starter site files"
+          git push
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+
+      - name: Write today's post
+        if: github.event_name != 'push' && env.HAS_AI_KEY == 'true'
+        env:
+          AI_PROVIDER: ${{ vars.AI_PROVIDER || 'anthropic' }}
+          AI_MODEL: ${{ vars.AI_MODEL }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          FORCE_CITY: ${{ github.event.inputs.city }}
+        run: npm run post
+
+      - name: Note when no AI key is set
+        if: github.event_name != 'push' && env.HAS_AI_KEY != 'true'
+        run: echo "::warning::No AI key found. Add an ANTHROPIC_API_KEY secret to start daily posts. Deploying the site without a new post."
+
+      - name: Save the new post to the repo
+        if: github.event_name != 'push'
+        run: |
+          git add content/posts data/used-sources.json
+          git diff --cached --quiet || (git commit -m "Daily market insight $(date -u +%F)" && git push)
+
+      - name: Draw social share image
+        run: pip install --quiet pillow && python scripts/make-og.py
+
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
