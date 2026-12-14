@@ -60,6 +60,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           FORCE_CITY: ${{ github.event.inputs.city }}
+          ALLOW_SECOND_POST: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}   # manual runs always write a post
         run: npm run post
 
       - name: Note when no AI key is set
