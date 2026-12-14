@@ -1,0 +1,13 @@
+{
+  "_note": "News sources the daily writer reads. Only headlines and short summaries are used, as research input. Every post is written fresh and links back to its source. Add or remove feeds freely.",
+  "feeds": [
+    { "name": "Google News: Phoenix commercial real estate", "url": "https://news.google.com/rss/search?q=Phoenix+commercial+real+estate&hl=en-US&gl=US&ceid=US:en" },
+    { "name": "Google News: East Valley commercial real estate", "url": "https://news.google.com/rss/search?q=(Mesa+OR+Chandler+OR+Gilbert+OR+Tempe+OR+Scottsdale+OR+%22Queen+Creek%22+OR+%22San+Tan+Valley%22)+commercial+real+estate&hl=en-US&gl=US&ceid=US:en" },
+    { "name": "Google News: Arizona industrial", "url": "https://news.google.com/rss/search?q=Arizona+industrial+warehouse+lease&hl=en-US&gl=US&ceid=US:en" },
+    { "name": "AZ Big Media", "url": "https://azbigmedia.com/feed/" },
+    { "name": "Bisnow", "url": "https://www.bisnow.com/rss-feed/home" },
+    { "name": "REBusinessOnline", "url": "https://rebusinessonline.com/feed/" },
+    { "name": "Connect CRE", "url": "https://www.connectcre.com/feed/" },
+    { "name": "CommercialCafe", "url": "https://www.commercialcafe.com/blog/feed/" }
+  ]
+}

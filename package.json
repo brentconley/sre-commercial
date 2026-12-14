@@ -1,0 +1,16 @@
+{
+  "name": "sre-commercial",
+  "version": "1.0.0",
+  "description": "SRE Commercial website and daily market insights",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "post": "node scripts/generate-post.mjs",
+    "preview": "node src/build.mjs && npx --yes serve dist"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^4.5.7",
+    "marked": "^12.0.2"
+  },
+  "private": true,
+  "type": "module"
+}

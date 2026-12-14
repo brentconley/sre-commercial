@@ -1,0 +1,28 @@
+{
+  "siteName": "SRE Commercial",
+  "brokerage": "eXp Realty",
+  "siteUrl": "https://brentconley.github.io/sre-commercial",
+  "customDomain": "",
+  "tagline": "Commercial real estate across Phoenix and the East Valley",
+  "agent": {
+    "name": "Brent Conley",
+    "title": "Associate Broker",
+    "phone": "602-502-3195",
+    "email": ""
+  },
+  "office": {
+    "street": "6991 E Camelback Rd",
+    "city": "Scottsdale",
+    "state": "AZ",
+    "zip": "85251",
+    "lat": 33.5016,
+    "lng": -111.93
+  },
+  "formEndpoint": "",
+  "postsPerPage": 12,
+  "social": {
+    "linkedin": "",
+    "facebook": "",
+    "instagram": ""
+  }
+}

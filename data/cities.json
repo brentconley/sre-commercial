@@ -1,0 +1,242 @@
+[
+  {
+    "slug": "phoenix",
+    "name": "Phoenix",
+    "county": "Maricopa County",
+    "map": {
+      "x": 150,
+      "y": 210,
+      "label": "below"
+    },
+    "summary": "The region's core market, with the deepest pool of office, industrial and retail inventory in Arizona and the busiest airport in the state.",
+    "corridors": [
+      "Camelback Corridor",
+      "Sky Harbor airport area",
+      "Deer Valley",
+      "North Phoenix semiconductor corridor near the TSMC campus",
+      "I-10 West and Loop 303 industrial",
+      "Downtown Phoenix"
+    ],
+    "propertyFocus": [
+      "industrial",
+      "office",
+      "retail",
+      "multifamily",
+      "land"
+    ],
+    "keywords": [
+      "Phoenix commercial real estate",
+      "Phoenix industrial space for lease",
+      "Phoenix office space",
+      "commercial property for sale Phoenix AZ"
+    ]
+  },
+  {
+    "slug": "scottsdale",
+    "name": "Scottsdale",
+    "county": "Maricopa County",
+    "map": {
+      "x": 330,
+      "y": 120
+    },
+    "summary": "A high-amenity office and retail market anchored by the Scottsdale Airpark, Old Town and the Loop 101 corridor.",
+    "corridors": [
+      "Scottsdale Airpark",
+      "Old Town Scottsdale",
+      "Loop 101 corridor",
+      "Kierland and Scottsdale Quarter",
+      "McDowell Road corridor"
+    ],
+    "propertyFocus": [
+      "office",
+      "retail",
+      "medical office",
+      "flex"
+    ],
+    "keywords": [
+      "Scottsdale commercial real estate",
+      "Scottsdale office space for lease",
+      "Scottsdale Airpark office",
+      "Old Town Scottsdale retail space"
+    ]
+  },
+  {
+    "slug": "tempe",
+    "name": "Tempe",
+    "county": "Maricopa County",
+    "map": {
+      "x": 290,
+      "y": 245,
+      "label": "left"
+    },
+    "summary": "A dense, mostly built-out market shaped by Arizona State University, Tempe Town Lake and freeway access on every side.",
+    "corridors": [
+      "Tempe Town Lake and Rio Salado Parkway",
+      "Downtown Tempe and Mill Avenue",
+      "ASU Research Park",
+      "Discovery Business Campus",
+      "Broadway and I-10 industrial"
+    ],
+    "propertyFocus": [
+      "office",
+      "flex",
+      "industrial",
+      "retail",
+      "multifamily"
+    ],
+    "keywords": [
+      "Tempe commercial real estate",
+      "Tempe office space for lease",
+      "Tempe flex space",
+      "Tempe industrial property"
+    ]
+  },
+  {
+    "slug": "mesa",
+    "name": "Mesa",
+    "county": "Maricopa County",
+    "map": {
+      "x": 420,
+      "y": 235
+    },
+    "summary": "One of the largest cities in the region, with expanding industrial and advanced-manufacturing land around Phoenix-Mesa Gateway Airport.",
+    "corridors": [
+      "Phoenix-Mesa Gateway Airport",
+      "Elliot Road Technology Corridor",
+      "Falcon Field",
+      "Downtown Mesa",
+      "Fiesta District",
+      "SR-24 Gateway Freeway"
+    ],
+    "propertyFocus": [
+      "industrial",
+      "land",
+      "retail",
+      "flex",
+      "office"
+    ],
+    "keywords": [
+      "Mesa commercial real estate",
+      "Mesa AZ industrial space",
+      "Mesa warehouse for lease",
+      "commercial land for sale Mesa AZ"
+    ]
+  },
+  {
+    "slug": "chandler",
+    "name": "Chandler",
+    "county": "Maricopa County",
+    "map": {
+      "x": 320,
+      "y": 345
+    },
+    "summary": "A technology employment center with the Price Road Corridor, Intel's Ocotillo campus and the Chandler Airpark.",
+    "corridors": [
+      "Price Road Corridor",
+      "Intel Ocotillo campus area",
+      "Chandler Airpark",
+      "Downtown Chandler",
+      "Loop 202 San Tan corridor"
+    ],
+    "propertyFocus": [
+      "office",
+      "industrial",
+      "flex",
+      "retail",
+      "medical office"
+    ],
+    "keywords": [
+      "Chandler commercial real estate",
+      "Chandler office space for lease",
+      "Price Road Corridor office",
+      "Chandler industrial property"
+    ]
+  },
+  {
+    "slug": "gilbert",
+    "name": "Gilbert",
+    "county": "Maricopa County",
+    "map": {
+      "x": 430,
+      "y": 340
+    },
+    "summary": "A fast-grown suburban market with strong retail and medical demand around SanTan Village, Rivulon and the Heritage District.",
+    "corridors": [
+      "SanTan Village",
+      "Rivulon",
+      "Heritage District",
+      "Loop 202 corridor",
+      "Gilbert Road and Williams Field Road"
+    ],
+    "propertyFocus": [
+      "retail",
+      "medical office",
+      "office",
+      "flex"
+    ],
+    "keywords": [
+      "Gilbert commercial real estate",
+      "Gilbert AZ retail space for lease",
+      "Gilbert medical office",
+      "Gilbert office space"
+    ]
+  },
+  {
+    "slug": "queen-creek",
+    "name": "Queen Creek",
+    "county": "Maricopa and Pinal counties",
+    "map": {
+      "x": 540,
+      "y": 390
+    },
+    "summary": "A rapidly growing town where new rooftops are pulling in retail, services and large-scale manufacturing along the SR-24 extension.",
+    "corridors": [
+      "Downtown Queen Creek",
+      "Ellsworth Road",
+      "SR-24 extension",
+      "Rittenhouse Road",
+      "Meridian Road"
+    ],
+    "propertyFocus": [
+      "retail",
+      "land",
+      "industrial",
+      "medical office"
+    ],
+    "keywords": [
+      "Queen Creek commercial real estate",
+      "Queen Creek retail space",
+      "commercial land for sale Queen Creek AZ",
+      "Queen Creek AZ industrial"
+    ]
+  },
+  {
+    "slug": "san-tan-valley",
+    "name": "San Tan Valley",
+    "county": "Pinal County",
+    "map": {
+      "x": 560,
+      "y": 470
+    },
+    "summary": "A large, mostly residential community in northern Pinal County where neighborhood retail and service space is still catching up to population.",
+    "corridors": [
+      "Hunt Highway",
+      "Ironwood Drive",
+      "Gantzel Road",
+      "Combs Road",
+      "North-South Corridor planning area"
+    ],
+    "propertyFocus": [
+      "retail",
+      "land",
+      "medical office",
+      "flex"
+    ],
+    "keywords": [
+      "San Tan Valley commercial real estate",
+      "San Tan Valley retail space",
+      "commercial land San Tan Valley AZ",
+      "Pinal County commercial property"
+    ]
+  }
+]
