@@ -463,11 +463,11 @@ export function buildEducation(h) {
 
   // Overview
   write("education/index.html", layout({
-    title: "Commercial Real Estate Education: Cap Rate, NOI and Cash-on-Cash",
-    description: `Plain-English guides to the three numbers behind every commercial real estate deal: net operating income, cap rate and cash-on-cash return, with formulas, examples and calculators. From ${BRAND}.`,
+    title: "Commercial Real Estate Education: Cap Rate, NOI, DSCR, NNN Leases and 1031 Exchanges",
+    description: `Plain-English commercial real estate guides with formulas, worked examples and free calculators: cap rate, NOI, cash-on-cash return, DSCR, NNN leases and 1031 exchanges. From ${BRAND}.`,
     canonical: "/education/", current: "/education/",
     schema: [crumbLd(base), { "@type": "CollectionPage", name: "Commercial real estate education", url: abs("/education/"), hasPart: guides.map(g => ({ "@type": "Article", headline: g.title, url: abs(`/education/${g.slug}/`) })) }],
-    body: `<section class="page-head"><div class="wrap">${crumbs(base)}<h1>Commercial real estate education</h1><p class="lede">Three numbers drive almost every commercial deal. Here is how each one works, with formulas, worked examples and calculators you can use on your own properties.</p></div></section>
+    body: `<section class="page-head"><div class="wrap">${crumbs(base)}<h1>Commercial real estate education</h1><p class="lede">The numbers, leases and tax rules behind commercial real estate deals, explained in plain English with formulas, worked examples and calculators you can use on your own properties.</p></div></section>
 <section class="section"><div class="wrap">
 <div class="flow" aria-label="How the three numbers connect">
 <div class="flow-step"><span class="flow-k">Rent and other income</span><span class="flow-v">− vacancy − operating expenses</span></div>
