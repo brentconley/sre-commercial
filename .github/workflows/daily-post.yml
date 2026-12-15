@@ -78,6 +78,16 @@ jobs:
         if: github.event_name != 'push' && env.HAS_AI_KEY != 'true'
         run: echo "::warning::No AI key found. Add an ANTHROPIC_API_KEY secret to start daily posts. Deploying the site without a new post."
 
+      - name: Update public sales records (weekly)
+        continue-on-error: true
+        run: node scripts/fetch-sales.mjs
+
+      - name: Save sales records to the repo
+        continue-on-error: true
+        run: |
+          git add -A data/sales 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Weekly public sales update $(date -u +%F)" && git push)
+
       - name: Save the new post to the repo
         if: github.event_name != 'push'
         run: |
