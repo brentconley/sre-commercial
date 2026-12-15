@@ -216,3 +216,5 @@ a.flow-step:hover{border-color:var(--verdigris)}
 .learn-list .f{display:block;font-family:var(--serif);color:var(--basalt-2)}
 @media (max-width:700px){.calc-grid,.two-col,.flow-split,.learn-list{grid-template-columns:1fr}}
 @media (max-width:600px){.site-head{position:static}}
+table.steps.lease td{text-align:left}
+#x-45,#x-180{font-size:1.35rem;line-height:1.3}

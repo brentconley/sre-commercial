@@ -91,7 +91,7 @@ Rules you must follow:
 - Mention "${cfg.siteName} at ${cfg.brokerage}" once, near the end, in a short "How we help" section. No hype, no superlatives, no guarantees.
 - Plain American English, active voice, short paragraphs. 850-1200 words in bodyMarkdown. Use Markdown H2/H3 headings and lists; do not include an H1.
 - This is general information, not legal, tax or investment advice.
-- When you mention cap rate, net operating income (NOI) or cash-on-cash return, link the first mention to our guide using these exact Markdown links: [cap rate](/education/cap-rate/), [net operating income](/education/net-operating-income/), [cash-on-cash return](/education/cash-on-cash-return/).
+- When you mention cap rate, net operating income (NOI) or cash-on-cash return, link the first mention to our guide using these exact Markdown links: [cap rate](/education/cap-rate/), [net operating income](/education/net-operating-income/), [cash-on-cash return](/education/cash-on-cash-return/). Do the same for [debt service coverage ratio](/education/debt-service-coverage-ratio/), [NNN lease](/education/nnn-lease/) and [1031 exchange](/education/1031-exchange/).
 - Avoid repeating these recent titles: ${recent.slice(-15).join(" | ") || "none"}.
 
 Return ONLY a JSON object with these keys:
