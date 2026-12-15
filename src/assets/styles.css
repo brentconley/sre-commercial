@@ -170,3 +170,49 @@ form input,form select,form textarea{width:100%;padding:.75rem;border:1px solid 
   .nav{gap:var(--s2);margin-left:0;width:100%;padding-bottom:.6rem}
   .lockup{font-size:1rem}
 }
+
+/* Education: formulas, worked examples, calculators */
+.formula{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem 1rem;margin:var(--s3) 0;padding:var(--s3);background:#fff;border-left:4px solid var(--verdigris);font-family:var(--display);font-weight:700;font-size:clamp(1.05rem,2.4vw,1.4rem);font-variation-settings:"wdth" 108;line-height:1.3}
+.formula .f-label{color:var(--verdigris-deep);white-space:nowrap}
+.formula .frac{display:inline-grid;text-align:center}
+.formula .num{padding:0 .5rem .3rem;border-bottom:2px solid var(--basalt)}
+.formula .den{padding:.3rem .5rem 0}
+table.steps{width:100%;border-collapse:collapse;margin:var(--s2) 0 var(--s3);font-family:var(--display);font-size:1rem;border-top:2px solid var(--basalt)}
+table.steps th,table.steps td{padding:.6rem .5rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.steps th{font-weight:500}
+table.steps td{text-align:right;font-variant-numeric:tabular-nums}
+table.steps tr.sub th,table.steps tr.sub td{font-weight:700;background:var(--concrete)}
+table.steps tr.total th,table.steps tr.total td{font-weight:700;border-bottom:2px solid var(--basalt);color:var(--verdigris-deep)}
+table.steps.compare th,table.steps.compare td{text-align:right}
+table.steps.compare th:first-child,table.steps.compare td:first-child{text-align:left}
+table.steps thead th{font-weight:700;font-size:.9rem;color:var(--basalt-2)}
+.ex-note{font-family:var(--display);font-size:.88rem;color:var(--basalt-2);margin-top:var(--s3)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+.calc{margin:var(--s4) 0;padding:var(--s3);background:var(--monsoon);color:#EEF1F4;font-family:var(--display)}
+.calc h2{color:#fff;margin-top:0;font-size:1.4rem}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);align-items:start}
+.calc label{display:block;font-size:.9rem;font-weight:600;margin:.6rem 0 .25rem;color:#C9D1DA}
+.calc input{width:100%;padding:.6rem .7rem;font:inherit;font-size:1rem;border:1px solid #6B7A8C;border-radius:3px;background:#fff;color:var(--basalt)}
+.calc .sub input{width:4.5rem;display:inline-block;padding:.2rem .4rem}
+.calc-out{background:rgba(255,255,255,.07);padding:var(--s2) var(--s3);border-top:3px solid var(--paloverde)}
+.calc-out p{margin:.5rem 0;font-size:1rem}
+.calc-out strong{display:block;font-size:1.9rem;font-weight:800;font-variation-settings:"wdth" 115;color:#fff}
+.calc-out .sub strong{display:inline;font-size:1rem}
+.calc-out .lev{font-size:.95rem;color:var(--paloverde)}
+.flow{display:grid;gap:.75rem;max-width:56rem}
+.flow-step{display:block;padding:var(--s2) var(--s3);background:var(--slab);border:1px solid var(--line);text-decoration:none;color:var(--basalt)}
+a.flow-step:hover{border-color:var(--verdigris)}
+.flow-step.key{background:var(--verdigris);border-color:var(--verdigris);color:#fff}
+.flow-k{display:block;font-size:1.25rem;font-weight:800;font-variation-settings:"wdth" 112}
+.flow-v{display:block;font-size:.95rem;opacity:.85}
+.flow-arrow{width:2px;height:1.25rem;background:var(--basalt-2);margin-left:var(--s3)}
+.flow-split{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.related-guides{margin-top:var(--s4)}
+.related-guides ul{padding-left:1.2rem}
+.learn-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.learn-list a{display:block;height:100%;padding:var(--s3);background:var(--slab);border-top:3px solid var(--verdigris);text-decoration:none;color:var(--basalt)}
+.learn-list a:hover{background:#fff}
+.learn-list .k{display:block;font-size:1.3rem;font-weight:800;font-variation-settings:"wdth" 112;margin-bottom:.3rem}
+.learn-list .f{display:block;font-family:var(--serif);color:var(--basalt-2)}
+@media (max-width:700px){.calc-grid,.two-col,.flow-split,.learn-list{grid-template-columns:1fr}}
+@media (max-width:600px){.site-head{position:static}}

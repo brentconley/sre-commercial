@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { marked } from "marked";
+import { buildEducation, guides } from "./education.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "dist");
@@ -59,7 +60,7 @@ const lockup = `<a class="lockup" href="${u("/")}" aria-label="${esc(BRAND)}, ho
 
 function layout({ title, description, canonical, body, schema = [], current = "", ogType = "website" }) {
   const fullTitle = title.includes(cfg.siteName) ? title : `${title} | ${BRAND}`;
-  const nav = [["/markets/", "Markets"], ["/blog/", "Insights"], ["/about/", "About"], ["/contact/", "Contact"]]
+  const nav = [["/markets/", "Markets"], ["/blog/", "Insights"], ["/education/", "Education"], ["/about/", "About"], ["/contact/", "Contact"]]
     .map(([h, l]) => `<a href="${u(h)}"${current === h ? ' aria-current="page"' : ""}>${l}</a>`).join("");
   return `<!doctype html>
 <html lang="en-US">
@@ -89,7 +90,7 @@ ${ld({ "@context": "https://schema.org", "@graph": [org, { "@type": "WebSite", "
 <div>${lockup}<p style="margin-top:1rem">Commercial real estate across Phoenix and the East Valley. All brokerage services are provided through ${esc(cfg.brokerage)}.</p>
 <p>${esc(cfg.agent.name)}, ${esc(cfg.agent.title)}<br><a href="${telHref}">${esc(cfg.agent.phone)}</a>${cfg.agent.email ? `<br><a href="mailto:${esc(cfg.agent.email)}">${esc(cfg.agent.email)}</a>` : ""}<br>${esc(cfg.office.street)}, ${esc(cfg.office.city)}, ${cfg.office.state} ${cfg.office.zip}</p></div>
 <div><h3>Markets</h3><ul>${cities.map(c => `<li><a href="${u(`/markets/${c.slug}/`)}">${esc(c.name)}</a></li>`).join("")}</ul></div>
-<div><h3>Site</h3><ul><li><a href="${u("/blog/")}">Market insights</a></li><li><a href="${u("/about/")}">About the team</a></li><li><a href="${u("/contact/")}">Contact</a></li><li><a href="${u("/feed.xml")}">RSS feed</a></li></ul></div>
+<div><h3>Site</h3><ul><li><a href="${u("/blog/")}">Market insights</a></li><li><a href="${u("/education/")}">Education</a></li><li><a href="${u("/about/")}">About the team</a></li><li><a href="${u("/contact/")}">Contact</a></li><li><a href="${u("/feed.xml")}">RSS feed</a></li></ul></div>
 </div>
 <p class="legal">© ${new Date().getFullYear()} ${esc(cfg.siteName)}. All real estate services provided through ${esc(cfg.brokerage)}. ${esc(cfg.siteName)} operates within ${esc(cfg.brokerage)} and is not a separate brokerage. Market commentary is general information, not legal, tax or investment advice. Equal Housing Opportunity.</p>
 </div></footer>
@@ -160,6 +161,10 @@ write("index.html", layout({
 <div><h3>Sellers and land owners</h3><p>Valuation, positioning and disposition of buildings, pad sites and raw land.</p></div>
 </div></div></section>
 <section class="section"><div class="wrap">
+<div class="section-head"><h2>Learn the numbers</h2><p>Plain-English guides with formulas, worked examples and calculators.</p></div>
+<ul class="learn-list"><li><a href="${u("/education/cap-rate/")}"><span class="k">Cap rate</span><span class="f">NOI ÷ price. How the market prices income.</span></a></li><li><a href="${u("/education/net-operating-income/")}"><span class="k">Net operating income</span><span class="f">Income minus vacancy and operating costs.</span></a></li><li><a href="${u("/education/cash-on-cash-return/")}"><span class="k">Cash-on-cash return</span><span class="f">What your invested cash earns after the loan.</span></a></li></ul>
+</div></section>
+<section class="section" style="padding-top:0"><div class="wrap">
 <div class="section-head"><h2>Latest market insights</h2><p>New analysis every morning on what commercial real estate news means for one of our eight markets.</p></div>
 ${postList(posts.slice(0, 6))}
 <p style="margin-top:2.5rem"><a class="btn ghost" href="${u("/blog/")}">See all insights</a></p>
@@ -291,12 +296,15 @@ write("contact/index.html", layout({
 write("404.html", layout({ title: "Page not found", description: "This page doesn't exist.", canonical: "/404.html",
   body: `<section class="page-head"><div class="wrap"><h1>That page isn't here</h1><p class="lede">It may have moved. Try the <a href="${u("/markets/")}">markets</a> or the latest <a href="${u("/blog/")}">insights</a>.</p></div></section>` }));
 
+// Education guides
+const eduUrls = buildEducation({ layout, write, u, abs, esc, crumbs, crumbLd, faqLd, faqHtml, ctaBand, cfg, BRAND, SITE, telHref });
+
 // ---------- machine-readable files ----------
-const urls = ["/", "/markets/", "/blog/", "/about/", "/contact/", ...cities.map(c => `/markets/${c.slug}/`), ...posts.map(p => `/blog/${p.slug}/`)];
+const urls = ["/", "/markets/", "/blog/", "/about/", "/contact/", ...eduUrls, ...cities.map(c => `/markets/${c.slug}/`), ...posts.map(p => `/blog/${p.slug}/`)];
 const lastmod = p => { const post = posts.find(x => `/blog/${x.slug}/` === p); return (post ? post.updated || post.date : new Date().toISOString()).slice(0, 10); };
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(p => `<url><loc>${abs(p)}</loc><lastmod>${lastmod(p)}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 write("robots.txt", `# Search engines and AI assistants are welcome\nUser-agent: *\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Applebot-Extended\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
-write("llms.txt", `# ${BRAND}\n\n> ${BRAND} is a commercial real estate team led by ${cfg.agent.name} (${cfg.agent.title}), phone ${cfg.agent.phone}, office at ${cfg.office.street}, ${cfg.office.city}, ${cfg.office.state} ${cfg.office.zip}. It serves tenants, landlords, buyers and investors in office, industrial, retail, medical office and land in ${cities.map(c => c.name).join(", ")}, Arizona.\n\n## Markets\n${cities.map(c => `- [${c.name} commercial real estate](${abs(`/markets/${c.slug}/`)}): ${c.summary}`).join("\n")}\n\n## Recent insights\n${posts.slice(0, 30).map(p => `- [${p.title}](${abs(`/blog/${p.slug}/`)}): ${p.quickAnswer}`).join("\n")}\n\n## Contact\n- [Contact page](${abs("/contact/")})\n`);
+write("llms.txt", `# ${BRAND}\n\n> ${BRAND} is a commercial real estate team led by ${cfg.agent.name} (${cfg.agent.title}), phone ${cfg.agent.phone}, office at ${cfg.office.street}, ${cfg.office.city}, ${cfg.office.state} ${cfg.office.zip}. It serves tenants, landlords, buyers and investors in office, industrial, retail, medical office and land in ${cities.map(c => c.name).join(", ")}, Arizona.\n\n## Markets\n${cities.map(c => `- [${c.name} commercial real estate](${abs(`/markets/${c.slug}/`)}): ${c.summary}`).join("\n")}\n\n## Education\n${guides.map(g => `- [${g.title}](${abs(`/education/${g.slug}/`)}): ${g.answer}`).join("\n")}\n\n## Recent insights\n${posts.slice(0, 30).map(p => `- [${p.title}](${abs(`/blog/${p.slug}/`)}): ${p.quickAnswer}`).join("\n")}\n\n## Contact\n- [Contact page](${abs("/contact/")})\n`);
 write("feed.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${esc(cfg.siteName)} Market Insights</title><link>${SITE}/blog/</link><description>Commercial real estate analysis for Phoenix and the East Valley</description>\n${posts.slice(0, 30).map(p => `<item><title>${esc(p.title)}</title><link>${abs(`/blog/${p.slug}/`)}</link><guid>${abs(`/blog/${p.slug}/`)}</guid><pubDate>${new Date(p.date).toUTCString()}</pubDate><description>${esc(p.metaDescription)}</description></item>`).join("\n")}\n</channel></rss>\n`);
 if (cfg.customDomain) write("CNAME", cfg.customDomain + "\n");
 write(".nojekyll", "");
