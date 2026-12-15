@@ -1,0 +1,625 @@
+{
+ "updated": "2026-12-14",
+ "window": {
+  "from": "2025-12-14",
+  "to": "2026-12-14"
+ },
+ "cities": {
+  "phoenix": {
+   "name": "Phoenix",
+   "sales": 792,
+   "volume": 4756680291,
+   "types": {
+    "office": {
+     "sales": 124,
+     "volume": 560882010,
+     "medianPrice": 1400750,
+     "largest": {
+      "street": "4055 S Riverpoint Pkwy",
+      "price": 51500000,
+      "date": "2026-05-18",
+      "label": "Office building"
+     }
+    },
+    "industrial": {
+     "sales": 211,
+     "volume": 1509399911,
+     "medianPrice": 2600000,
+     "largest": {
+      "street": "2875 S 7th Ave",
+      "price": 104027814,
+      "date": "2026-07-29",
+      "label": "Mining or processing"
+     }
+    },
+    "retail": {
+     "sales": 247,
+     "volume": 862945939,
+     "medianPrice": 1700000,
+     "largest": {
+      "street": "4849 E Roosevelt St",
+      "price": 88000000,
+      "date": "2025-12-18",
+      "label": "Commercial building"
+     }
+    },
+    "medical": {
+     "sales": 35,
+     "volume": 104501464,
+     "medianPrice": 1675000,
+     "largest": {
+      "street": "8921 W Thomas Rd",
+      "price": 17000000,
+      "date": "2026-02-19",
+      "label": "Medical and dental services"
+     }
+    },
+    "multifamily": {
+     "sales": 44,
+     "volume": 1023791965,
+     "medianPrice": 4976500,
+     "largest": {
+      "street": "2747 E Camelback Rd",
+      "price": 125000000,
+      "date": "2026-03-23",
+      "label": "Apartments, 100+ units"
+     }
+    },
+    "land": {
+     "sales": 86,
+     "volume": 347489949,
+     "medianPrice": 1197894,
+     "largest": {
+      "street": "",
+      "price": 67376129,
+      "date": "2026-09-23",
+      "label": "Vacant commercial land"
+     }
+    },
+    "hospitality": {
+     "sales": 6,
+     "volume": 33260000,
+     "medianPrice": 4070000,
+     "largest": {
+      "street": "9425 N Black Canyon Hwy",
+      "price": 13500000,
+      "date": "2026-05-15",
+      "label": "Motel"
+     }
+    },
+    "special-purpose": {
+     "sales": 39,
+     "volume": 314409053,
+     "medianPrice": 1800000,
+     "largest": {
+      "street": "3200 E Glenrosa Ave",
+      "price": 54250000,
+      "date": "2026-05-29",
+      "label": "Care facility"
+     }
+    }
+   }
+  },
+  "scottsdale": {
+   "name": "Scottsdale",
+   "sales": 169,
+   "volume": 1414410960,
+   "types": {
+    "office": {
+     "sales": 67,
+     "volume": 191374960,
+     "medianPrice": 1200000,
+     "largest": {
+      "street": "14000 N Pima Rd",
+      "price": 33000000,
+      "date": "2026-11-09",
+      "label": "Office building"
+     }
+    },
+    "industrial": {
+     "sales": 34,
+     "volume": 119346821,
+     "medianPrice": 2050000,
+     "largest": {
+      "street": "17250 E Hartford Dr",
+      "price": 12134831,
+      "date": "2026-07-08",
+      "label": "Flex office/warehouse"
+     }
+    },
+    "retail": {
+     "sales": 37,
+     "volume": 205669033,
+     "medianPrice": 3300000,
+     "largest": {
+      "street": "8104 E Thomas Rd",
+      "price": 42000000,
+      "date": "2026-07-30",
+      "label": "Commercial building"
+     }
+    },
+    "medical": {
+     "sales": 8,
+     "volume": 22726220,
+     "medianPrice": 1622500,
+     "largest": {
+      "street": "5225 N Scottsdale Rd",
+      "price": 10000000,
+      "date": "2026-05-01",
+      "label": "Medical and dental services"
+     }
+    },
+    "multifamily": {
+     "sales": 4,
+     "volume": 11545000,
+     "medianPrice": 2950000,
+     "largest": {
+      "street": "3212 N 70th St 1026",
+      "price": 4655000,
+      "date": "2026-11-05",
+      "label": "Apartments, 25 to 99 units"
+     }
+    },
+    "land": {
+     "sales": 6,
+     "volume": 23431250,
+     "medianPrice": 4350000,
+     "largest": {
+      "street": "16061 N 81st St",
+      "price": 5600000,
+      "date": "2026-08-24",
+      "label": "Vacant industrial land"
+     }
+    },
+    "hospitality": {
+     "sales": 7,
+     "volume": 372954665,
+     "medianPrice": 1159333,
+     "largest": {
+      "street": "10600 E Crescent Moon Dr",
+      "price": 366562000,
+      "date": "2026-11-02",
+      "label": "Resort"
+     }
+    },
+    "special-purpose": {
+     "sales": 6,
+     "volume": 467363011,
+     "medianPrice": 49900000,
+     "largest": {
+      "street": "7501 E Princess Dr",
+      "price": 241363003,
+      "date": "2026-10-02",
+      "label": "Parking facility"
+     }
+    }
+   }
+  },
+  "tempe": {
+   "name": "Tempe",
+   "sales": 104,
+   "volume": 605734055,
+   "types": {
+    "office": {
+     "sales": 25,
+     "volume": 122670650,
+     "medianPrice": 1575000,
+     "largest": {
+      "street": "1821 W Rio Salado Pkwy",
+      "price": 61500000,
+      "date": "2026-01-30",
+      "label": "Office building"
+     }
+    },
+    "industrial": {
+     "sales": 31,
+     "volume": 160141159,
+     "medianPrice": 3600000,
+     "largest": {
+      "street": "444 W Fairmont Dr",
+      "price": 15700000,
+      "date": "2026-11-05",
+      "label": "Warehouse"
+     }
+    },
+    "retail": {
+     "sales": 25,
+     "volume": 137228325,
+     "medianPrice": 2765000,
+     "largest": {
+      "street": "710 S Hardy Dr",
+      "price": 32000000,
+      "date": "2026-06-03",
+      "label": "Commercial building"
+     }
+    },
+    "medical": {
+     "sales": 4,
+     "volume": 7623000,
+     "medianPrice": 1759000,
+     "largest": {
+      "street": "1920 E Baseline Rd",
+      "price": 3740000,
+      "date": "2026-01-09",
+      "label": "Medical clinic"
+     }
+    },
+    "multifamily": {
+     "sales": 8,
+     "volume": 55020921,
+     "medianPrice": 4922960.5,
+     "largest": {
+      "street": "1890 S Country Club Way",
+      "price": 21600000,
+      "date": "2025-12-29",
+      "label": "Apartments, 100+ units"
+     }
+    },
+    "land": {
+     "sales": 2,
+     "volume": 5950000,
+     "medianPrice": 2975000,
+     "largest": {
+      "street": "4415 S Wendler Dr",
+      "price": 3550000,
+      "date": "2025-12-22",
+      "label": "Vacant commercial land"
+     }
+    },
+    "hospitality": {
+     "sales": 4,
+     "volume": 82750000,
+     "medianPrice": 19625000,
+     "largest": {
+      "street": "2100 S Priest Dr",
+      "price": 27500000,
+      "date": "2026-01-07",
+      "label": "Motel"
+     }
+    },
+    "special-purpose": {
+     "sales": 5,
+     "volume": 34350000,
+     "medianPrice": 2500000,
+     "largest": {
+      "street": "1616 W Ruby Dr",
+      "price": 26000000,
+      "date": "2025-12-22",
+      "label": "Club or lodge"
+     }
+    }
+   }
+  },
+  "mesa": {
+   "name": "Mesa",
+   "sales": 238,
+   "volume": 1558598606,
+   "types": {
+    "office": {
+     "sales": 32,
+     "volume": 84184178,
+     "medianPrice": 965000,
+     "largest": {
+      "street": "1840 S Stapley Dr",
+      "price": 48000000,
+      "date": "2026-06-08",
+      "label": "Office building"
+     }
+    },
+    "industrial": {
+     "sales": 42,
+     "volume": 495380378,
+     "medianPrice": 2075000,
+     "largest": {
+      "street": "4310 S Sossaman Rd",
+      "price": 135000000,
+      "date": "2026-06-01",
+      "label": "Warehouse"
+     }
+    },
+    "retail": {
+     "sales": 91,
+     "volume": 326554719,
+     "medianPrice": 2333000,
+     "largest": {
+      "street": "2050 E Baseline Rd",
+      "price": 36750000,
+      "date": "2025-12-16",
+      "label": "Shopping center"
+     }
+    },
+    "medical": {
+     "sales": 12,
+     "volume": 46162250,
+     "medianPrice": 3312500,
+     "largest": {
+      "street": "1833 N Power Rd",
+      "price": 11200000,
+      "date": "2026-01-02",
+      "label": "Emergency care center"
+     }
+    },
+    "multifamily": {
+     "sales": 11,
+     "volume": 258377850,
+     "medianPrice": 13390000,
+     "largest": {
+      "street": "2950 N Recker Rd",
+      "price": 95250000,
+      "date": "2026-05-13",
+      "label": "Apartments, 100+ units"
+     }
+    },
+    "land": {
+     "sales": 25,
+     "volume": 79267846,
+     "medianPrice": 2079919,
+     "largest": {
+      "street": "",
+      "price": 15065078,
+      "date": "2026-08-31",
+      "label": "Vacant industrial land"
+     }
+    },
+    "hospitality": {
+     "sales": 3,
+     "volume": 24383000,
+     "medianPrice": 5925000,
+     "largest": {
+      "street": "404 E Baseline Rd",
+      "price": 15650000,
+      "date": "2026-02-27",
+      "label": "Hotel"
+     }
+    },
+    "special-purpose": {
+     "sales": 22,
+     "volume": 244288385,
+     "medianPrice": 1675000,
+     "largest": {
+      "street": "2415 S Signal Butte Rd",
+      "price": 62700000,
+      "date": "2026-07-28",
+      "label": "Care facility"
+     }
+    }
+   }
+  },
+  "chandler": {
+   "name": "Chandler",
+   "sales": 150,
+   "volume": 798289971,
+   "types": {
+    "office": {
+     "sales": 15,
+     "volume": 77325415,
+     "medianPrice": 1900000,
+     "largest": {
+      "street": "5520 W Chandler Blvd",
+      "price": 30500000,
+      "date": "2026-09-30",
+      "label": "Office condominium"
+     }
+    },
+    "industrial": {
+     "sales": 86,
+     "volume": 354038185,
+     "medianPrice": 400000,
+     "largest": {
+      "street": "6505 W Chandler Blvd",
+      "price": 59000000,
+      "date": "2026-07-23",
+      "label": "Manufacturing"
+     }
+    },
+    "retail": {
+     "sales": 24,
+     "volume": 71911874,
+     "medianPrice": 1955000,
+     "largest": {
+      "street": "975 E Riggs Rd",
+      "price": 8451852,
+      "date": "2026-10-29",
+      "label": "Shopping center"
+     }
+    },
+    "medical": {
+     "sales": 5,
+     "volume": 8312565,
+     "medianPrice": 603000,
+     "largest": {
+      "street": "333 N Dobson Rd 11",
+      "price": 3333125,
+      "date": "2026-04-15",
+      "label": "Medical condominium"
+     }
+    },
+    "multifamily": {
+     "sales": 1,
+     "volume": 109000000,
+     "medianPrice": 109000000,
+     "largest": {
+      "street": "555 S Galleria Way",
+      "price": 109000000,
+      "date": "2026-01-22",
+      "label": "Apartments, 100+ units"
+     }
+    },
+    "land": {
+     "sales": 14,
+     "volume": 59751932,
+     "medianPrice": 1519309,
+     "largest": {
+      "street": "",
+      "price": 16325000,
+      "date": "2026-05-01",
+      "label": "Vacant industrial land"
+     }
+    },
+    "hospitality": {
+     "sales": 1,
+     "volume": 13000000,
+     "medianPrice": 13000000,
+     "largest": {
+      "street": "1200 W Ocotillo Rd",
+      "price": 13000000,
+      "date": "2025-12-23",
+      "label": "Hotel"
+     }
+    },
+    "special-purpose": {
+     "sales": 4,
+     "volume": 104950000,
+     "medianPrice": 2425000,
+     "largest": {
+      "street": "100 W Queen Creek Rd",
+      "price": 99500000,
+      "date": "2026-02-26",
+      "label": "Care facility"
+     }
+    }
+   }
+  },
+  "gilbert": {
+   "name": "Gilbert",
+   "sales": 98,
+   "volume": 1069694137,
+   "types": {
+    "office": {
+     "sales": 21,
+     "volume": 80307101,
+     "medianPrice": 1050000,
+     "largest": {
+      "street": "3530 S Val Vista Dr",
+      "price": 51500000,
+      "date": "2026-06-11",
+      "label": "Office building"
+     }
+    },
+    "industrial": {
+     "sales": 18,
+     "volume": 165185600,
+     "medianPrice": 1450000,
+     "largest": {
+      "street": "4290 E Warner Rd",
+      "price": 78275000,
+      "date": "2025-12-19",
+      "label": "Warehouse"
+     }
+    },
+    "retail": {
+     "sales": 28,
+     "volume": 248554040,
+     "medianPrice": 3780500,
+     "largest": {
+      "street": "5052 S Power Rd",
+      "price": 85000000,
+      "date": "2026-01-30",
+      "label": "Shopping center"
+     }
+    },
+    "medical": {
+     "sales": 8,
+     "volume": 84031053,
+     "medianPrice": 10240000,
+     "largest": {
+      "street": "1675 E Melrose St 101",
+      "price": 25125000,
+      "date": "2026-03-24",
+      "label": "Medical and dental services"
+     }
+    },
+    "multifamily": {
+     "sales": 3,
+     "volume": 286100000,
+     "medianPrice": 81600000,
+     "largest": {
+      "street": "1530 S Higley Rd",
+      "price": 124500000,
+      "date": "2026-06-30",
+      "label": "Apartments, 100+ units"
+     }
+    },
+    "land": {
+     "sales": 12,
+     "volume": 81215493,
+     "medianPrice": 3725000,
+     "largest": {
+      "street": "",
+      "price": 26750000,
+      "date": "2026-11-16",
+      "label": "Vacant commercial land"
+     }
+    },
+    "special-purpose": {
+     "sales": 8,
+     "volume": 124300850,
+     "medianPrice": 4349500,
+     "largest": {
+      "street": "3333 E Morrison Ranch Pkwy",
+      "price": 52300000,
+      "date": "2025-12-18",
+      "label": "Care facility"
+     }
+    }
+   }
+  },
+  "queen-creek": {
+   "name": "Queen Creek",
+   "sales": 19,
+   "volume": 77648557,
+   "types": {
+    "retail": {
+     "sales": 4,
+     "volume": 25588307,
+     "medianPrice": 4662653.5,
+     "largest": {
+      "street": "25166 S Ellsworth Rd",
+      "price": 13350000,
+      "date": "2026-04-09",
+      "label": "Retail strip center"
+     }
+    },
+    "medical": {
+     "sales": 2,
+     "volume": 3757000,
+     "medianPrice": 1878500,
+     "largest": {
+      "street": "20826 E Riggs Rd",
+      "price": 2632000,
+      "date": "2026-10-30",
+      "label": "Medical and dental services"
+     }
+    },
+    "land": {
+     "sales": 4,
+     "volume": 7050750,
+     "medianPrice": 1325000,
+     "largest": {
+      "street": "",
+      "price": 4288000,
+      "date": "2026-04-20",
+      "label": "Vacant commercial land"
+     }
+    },
+    "special-purpose": {
+     "sales": 9,
+     "volume": 41252500,
+     "medianPrice": 1037500,
+     "largest": {
+      "street": "20610 S Signal Butte Rd",
+      "price": 31250000,
+      "date": "2026-02-20",
+      "label": "Club or lodge"
+     }
+    }
+   }
+  },
+  "san-tan-valley": {
+   "name": "San Tan Valley",
+   "sales": 0,
+   "volume": 0,
+   "types": {}
+  }
+ }
+}
