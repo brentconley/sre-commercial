@@ -8,7 +8,8 @@
     "name": "Brent Conley",
     "title": "Associate Broker",
     "phone": "602-502-3195",
-    "email": ""
+    "email": "",
+    "photo": "/assets/brent-conley.jpg"
   },
   "office": {
     "street": "6991 E Camelback Rd",
@@ -20,6 +21,8 @@
   },
   "formEndpoint": "",
   "bpoFormUrl": "https://docs.google.com/forms/d/e/1FAIpQLSe1kH9uIR4WL_mtvWa9iWRQTaPYBLMKP8CC6NuJOPC8xRUeJg/viewform",
+  "contactFormUrl": "https://docs.google.com/forms/d/e/1FAIpQLSeufkmQqbIipRjEOLQeAyltMIgYIeGALRixYfr4ktEV9oMCYA/viewform",
+  "indexNowKey": "8cbdd7449bc51f794fe101032e621d11",
   "postsPerPage": 12,
   "social": {
     "linkedin": "",

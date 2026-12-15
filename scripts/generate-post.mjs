@@ -92,12 +92,13 @@ Rules you must follow:
 - Plain American English, active voice, short paragraphs. 850-1200 words in bodyMarkdown. Use Markdown H2/H3 headings and lists; do not include an H1.
 - This is general information, not legal, tax or investment advice.
 - When you mention cap rate, net operating income (NOI) or cash-on-cash return, link the first mention to our guide using these exact Markdown links: [cap rate](/education/cap-rate/), [net operating income](/education/net-operating-income/), [cash-on-cash return](/education/cash-on-cash-return/). Do the same for [debt service coverage ratio](/education/debt-service-coverage-ratio/), [NNN lease](/education/nnn-lease/) and [1031 exchange](/education/1031-exchange/).
+- When the post discusses what a property is worth, pricing a sale or whether to sell, link one natural mention to our valuations page with this exact Markdown link: [broker price opinion](/valuations/). Never call a broker price opinion an appraisal.
 - Avoid repeating these recent titles: ${recent.slice(-15).join(" | ") || "none"}.
 
 Return ONLY a JSON object with these keys:
-title (max 70 chars, includes "${city.name}" and "AZ"),
+title (45-60 chars, includes "${city.name}" and "AZ"),
 slug (lowercase-hyphenated, max 70 chars),
-metaDescription (140-158 chars),
+metaDescription (120-155 chars),
 quickAnswer (2-3 sentences that directly answer the main question),
 keyTakeaways (array of 3-5 sentences),
 bodyMarkdown (string),

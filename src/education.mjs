@@ -107,7 +107,7 @@ export const guides = [
     short: "Cap rate",
     title: "Cap Rate Formula and Examples for Commercial Real Estate",
     h1: "Cap rate: formula, examples and how to use it",
-    description: "How to calculate a capitalization rate (cap rate) for commercial property, with worked examples, a free calculator and the mistakes to avoid. From Solutions Commercial Team at eXp Realty.",
+    description: "How to calculate a capitalization rate (cap rate) for commercial property, with worked examples, a free calculator and the mistakes to avoid.",
     lede: "The cap rate is the quickest way to compare what a commercial property earns against what it costs.",
     answer: `A cap rate (capitalization rate) is a property's net operating income divided by its price or value. A building with ${money(ex.noi)} of NOI that sells for ${money(ex.price)} has a ${pct(ex.cap)} cap rate. It measures the unlevered yield, so it ignores financing.`,
     takeaways: [
@@ -167,7 +167,7 @@ ${capCalc}
     short: "Net operating income",
     title: "Net Operating Income (NOI): Formula and Example",
     h1: "Net operating income (NOI): what's in it and how to calculate it",
-    description: "How to calculate net operating income for commercial property, what counts as an operating expense, a worked example and a free NOI calculator. From Solutions Commercial Team at eXp Realty.",
+    description: "How to calculate net operating income for commercial property, what counts as an operating expense, a worked example and a free NOI calculator.",
     lede: "NOI is the income a property produces after operating costs and before any loan. Cap rate and value both start here.",
     answer: `Net operating income is effective gross income minus operating expenses. In our example, a building with ${money(ex.egi)} of effective gross income and ${money(ex.opex)} of operating expenses has ${money(ex.noi)} of NOI. NOI leaves out loan payments, depreciation and income taxes.`,
     takeaways: [
@@ -224,7 +224,7 @@ ${noiCalc}
     short: "Cash-on-cash return",
     title: "Cash-on-Cash Return: Formula and Examples",
     h1: "Cash-on-cash return: formula, examples and leverage",
-    description: "How to calculate cash-on-cash return on commercial property, with worked examples, positive vs. negative leverage and a free calculator. From Solutions Commercial Team at eXp Realty.",
+    description: "How to calculate cash-on-cash return on commercial property, with worked examples, positive vs. negative leverage and a free calculator.",
     lede: "Cash-on-cash return shows what your own invested cash earns each year after the loan is paid.",
     answer: `Cash-on-cash return is annual pre-tax cash flow divided by the total cash you invested. If you invest ${money(coB.invested)} and the property produces ${money(coB.cashFlow)} a year after loan payments, your cash-on-cash return is ${pct(coB.coc)}. Unlike the cap rate, it includes the effect of financing.`,
     takeaways: [
@@ -284,7 +284,7 @@ ${cocCalc}
     tag: "Formula, loan sizing, calculator",
     title: "Debt Service Coverage Ratio (DSCR): Formula and Examples",
     h1: "Debt service coverage ratio (DSCR): how lenders size your loan",
-    description: "How to calculate DSCR for a commercial property loan, what lenders typically require, how DSCR caps your loan amount, and a free DSCR calculator. From Solutions Commercial Team at eXp Realty.",
+    description: "How to calculate DSCR for a commercial property loan, what lenders typically require, how DSCR caps your loan amount, and a free DSCR calculator.",
     lede: "DSCR tells a lender how comfortably a property's income covers its loan payments, and often decides how much you can borrow.",
     answer: `The debt service coverage ratio (DSCR) is a property's net operating income divided by its annual loan payments. A building with ${money(ex.noi)} of NOI and ${money(coA.ds)} of annual debt service has a DSCR of ${dscrA.toFixed(2)}x. Many commercial lenders look for at least 1.20x to 1.35x, so DSCR often limits the loan size.`,
     takeaways: [
@@ -336,7 +336,7 @@ ${dscrCalc}
     tag: "Lease types, cost calculator",
     title: "What Is a NNN (Triple Net) Lease? Costs, Types and Examples",
     h1: "NNN (triple net) leases: what tenants pay and how to compare them",
-    description: "What a triple net (NNN) lease is, how it compares with gross and modified gross leases, how to calculate your total occupancy cost, and a free NNN lease cost calculator. From Solutions Commercial Team at eXp Realty.",
+    description: "What a triple net (NNN) lease is, how it compares with gross leases, how to figure your total occupancy cost, and a free NNN cost calculator.",
     lede: "In a NNN lease the tenant pays base rent plus its share of property taxes, insurance and common-area costs. Here is how to compare it with other lease types.",
     answer: `In a triple net (NNN) lease, the tenant pays base rent plus its share of the property's taxes, insurance and common-area maintenance. A 10,000-square-foot space at ${money2(nnn.base)} per square foot per year NNN, with ${money2(nnn.charges)} of NNN charges, costs about ${money(nnn.annual)} a year, or ${money(nnn.annual / 12)} a month.`,
     takeaways: [
@@ -395,9 +395,9 @@ ${nnnCalc}
     slug: "1031-exchange",
     short: "1031 exchange",
     tag: "Rules, timeline calculator",
-    title: "1031 Exchange Rules, Deadlines and Examples for Commercial Property",
+    title: "1031 Exchange Rules and Deadlines for Commercial Property",
     h1: "1031 exchanges: the rules, the deadlines and how boot works",
-    description: "How a 1031 like-kind exchange defers capital gains tax on commercial real estate: the 45-day and 180-day deadlines, identification rules, boot, worked examples and a deadline calculator. From Solutions Commercial Team at eXp Realty.",
+    description: "How a 1031 exchange defers capital gains tax on commercial property: the 45- and 180-day deadlines, boot, worked examples and a deadline calculator.",
     lede: "A 1031 exchange lets you sell investment real estate and buy more without paying tax on the gain now, if you follow strict rules and deadlines.",
     answer: "A 1031 exchange lets you defer capital gains tax when you sell real property held for business or investment and reinvest in other like-kind real property. You must identify replacement property within 45 days of the sale and close within 180 days, or by your tax return due date if earlier, and a qualified intermediary should hold the sale proceeds.",
     takeaways: [
@@ -463,8 +463,8 @@ export function buildEducation(h) {
 
   // Overview
   write("education/index.html", layout({
-    title: "Commercial Real Estate Education: Cap Rate, NOI, DSCR, NNN Leases and 1031 Exchanges",
-    description: `Plain-English commercial real estate guides with formulas, worked examples and free calculators: cap rate, NOI, cash-on-cash return, DSCR, NNN leases and 1031 exchanges. From ${BRAND}.`,
+    title: "Commercial Real Estate Education: Cap Rate, NOI, DSCR, 1031",
+    description: "Plain-English guides with formulas, worked examples and free calculators for cap rate, NOI, cash-on-cash return, DSCR, NNN leases and 1031 exchanges.",
     canonical: "/education/", current: "/education/",
     schema: [crumbLd(base), { "@type": "CollectionPage", name: "Commercial real estate education", url: abs("/education/"), hasPart: guides.map(g => ({ "@type": "Article", headline: g.title, url: abs(`/education/${g.slug}/`) })) }],
     body: `<section class="page-head"><div class="wrap">${crumbs(base)}<h1>Commercial real estate education</h1><p class="lede">The numbers, leases and tax rules behind commercial real estate deals, explained in plain English with formulas, worked examples and calculators you can use on your own properties.</p></div></section>

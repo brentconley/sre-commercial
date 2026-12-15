@@ -231,3 +231,14 @@ table.steps.lease td{text-align:left}
 .bpo-disclosure p:last-child{margin:0}
 @media (max-width:900px){.val-grid{grid-template-columns:1fr}.val-side{order:-1}}
 @media (max-width:600px){.bpo-form{padding:var(--s1) 0 0}.bpo-form iframe{height:1360px}}
+
+/* Contact: headshot beside the embedded form */
+.contact-card .agent-photo{width:min(100%,280px);height:auto;aspect-ratio:1;object-fit:cover;border-bottom:4px solid var(--verdigris);margin-bottom:var(--s3)}
+.contact-card .agent-name{font-size:1.1rem;line-height:1.5}
+.contact-form iframe{height:1580px}
+@media (max-width:600px){.contact-form iframe{height:1720px}}
+/* Home: valuation prompt; market pages: valuation link */
+.value-band{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);flex-wrap:wrap;padding:var(--s4);background:var(--slab);border:1px solid var(--line);border-left:6px solid var(--paloverde)}
+.value-band h2{margin-bottom:.5rem}
+.value-band p{margin:0;max-width:40rem;color:var(--basalt-2)}
+.aside-link{font-weight:600}

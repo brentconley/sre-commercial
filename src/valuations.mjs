@@ -33,8 +33,8 @@ export function buildValuations(h) {
     : `<div class="bpo-form"><p>Call <a class="big-phone" href="${telHref}">${esc(cfg.agent.phone)}</a> to request a broker price opinion.</p></div>`;
 
   write("valuations/index.html", layout({
-    title: "Commercial Property Valuations and Broker Price Opinions in Phoenix and the East Valley",
-    description: `Find out what your commercial property is likely worth. Request a broker price opinion for office, industrial, retail or land in Phoenix, Scottsdale, Tempe, Mesa, Chandler, Gilbert, Queen Creek or San Tan Valley from ${BRAND}.`,
+    title: "Commercial Property Valuations & BPOs in Phoenix, AZ",
+    description: "Request a broker price opinion for office, industrial, retail or land in Phoenix and the East Valley. A broker price opinion is not an appraisal.",
     canonical: "/valuations/", current: "/valuations/",
     schema: [crumbLd(trail), {
       "@type": "Service", "@id": abs("/valuations/") + "#service", name: "Commercial broker price opinion",

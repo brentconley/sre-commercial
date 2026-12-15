@@ -60,7 +60,8 @@ const markSvg = `<svg class="mark" viewBox="0 0 30 30" aria-hidden="true"><rect 
 const lockup = `<a class="lockup" href="${u("/")}" aria-label="${esc(BRAND)}, home">${markSvg}<span class="team">${esc(cfg.siteName)}</span><span class="brk"><span class="at">at</span> ${esc(cfg.brokerage)}</span></a>`;
 
 function layout({ title, description, canonical, body, schema = [], current = "", ogType = "website" }) {
-  const fullTitle = title.includes(cfg.siteName) ? title : `${title} | ${BRAND}`;
+  // Keep titles near 60 characters: add the brand only when it fits. Google shows the site name separately.
+  const fullTitle = title.includes(cfg.siteName) || title.length + BRAND.length + 3 > 62 ? title : `${title} | ${BRAND}`;
   const nav = [["/markets/", "Markets"], ["/blog/", "Insights"], ["/education/", "Education"], ["/valuations/", "Valuations"], ["/about/", "About"], ["/contact/", "Contact"]]
     .map(([h, l]) => `<a href="${u(h)}"${current === h ? ' aria-current="page"' : ""}>${l}</a>`).join("");
   return `<!doctype html>
@@ -80,7 +81,7 @@ function layout({ title, description, canonical, body, schema = [], current = ""
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${u("/assets/styles.css")}">
-${ld({ "@context": "https://schema.org", "@graph": [org, { "@type": "WebSite", "@id": SITE + "/#site", url: SITE + "/", name: cfg.siteName, publisher: { "@id": SITE + "/#org" } }, ...schema] })}
+${ld({ "@context": "https://schema.org", "@graph": [org, { "@type": "WebSite", "@id": SITE + "/#site", url: SITE + "/", name: BRAND, alternateName: cfg.siteName, publisher: { "@id": SITE + "/#org" } }, ...schema] })}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -140,8 +141,8 @@ const hasOg = fs.existsSync(path.join(OUT, "assets/og.png"));
 
 // Home
 write("index.html", layout({
-  title: `${BRAND} | Commercial Real Estate in Phoenix & the East Valley`,
-  description: `${BRAND} helps tenants, landlords, buyers and investors with office, industrial, retail and land in Phoenix, Scottsdale, Tempe, Mesa, Chandler, Gilbert, Queen Creek and San Tan Valley.`,
+  title: `Phoenix Commercial Real Estate | ${BRAND}`,
+  description: `Office, industrial, retail and land leasing and sales in Phoenix, Scottsdale, Tempe, Mesa, Chandler, Gilbert, Queen Creek and San Tan Valley.`,
   canonical: "/",
   body: `<section class="hero"><div class="wrap"><div>
 <h1>Commercial property across Phoenix and the East Valley</h1>
@@ -165,6 +166,7 @@ write("index.html", layout({
 <div class="section-head"><h2>Learn the numbers</h2><p>Plain-English guides with formulas, worked examples and calculators.</p></div>
 <ul class="learn-list"><li><a href="${u("/education/cap-rate/")}"><span class="k">Cap rate</span><span class="f">NOI ÷ price. How the market prices income.</span></a></li><li><a href="${u("/education/net-operating-income/")}"><span class="k">Net operating income</span><span class="f">Income minus vacancy and operating costs.</span></a></li><li><a href="${u("/education/cash-on-cash-return/")}"><span class="k">Cash-on-cash return</span><span class="f">What your invested cash earns after the loan.</span></a></li></ul>
 </div></section>
+<section class="section" style="padding-top:0"><div class="wrap"><div class="value-band"><div><h2>What is your property worth?</h2><p>Request a broker price opinion on your office, industrial, retail or land property. A broker price opinion is not an appraisal.</p></div><a class="btn" href="${u("/valuations/")}">Request a broker price opinion</a></div></div></section>
 <section class="section" style="padding-top:0"><div class="wrap">
 <div class="section-head"><h2>Latest market insights</h2><p>New analysis every morning on what commercial real estate news means for one of our eight markets.</p></div>
 ${postList(posts.slice(0, 6))}
@@ -184,6 +186,7 @@ write("markets/index.html", layout({
 }));
 
 // City pages
+const cityDesc = c => { for (let n = 3; n >= 0; n--) { const d = `${c.name}, AZ commercial real estate: ${c.propertyFocus.join(", ")} leasing and sales.${n ? ` Corridors include ${c.corridors.slice(0, n).join(", ")}.` : ""}`; if (d.length <= 158 || !n) return d; } };
 for (const c of cities) {
   const cityPosts = posts.filter(p => p.city === c.slug);
   const faqs = [
@@ -194,8 +197,8 @@ for (const c of cities) {
   ];
   const trail = [["/", "Home"], ["/markets/", "Markets"], [`/markets/${c.slug}/`, c.name]];
   write(`markets/${c.slug}/index.html`, layout({
-    title: `${c.name} AZ Commercial Real Estate | Office, Industrial & Retail`,
-    description: `${c.name}, Arizona commercial real estate: ${c.propertyFocus.join(", ")} leasing and sales with ${BRAND}. Corridors include ${c.corridors.slice(0, 3).join(", ")}.`,
+    title: `${c.name}, AZ Commercial Real Estate for Lease & Sale`,
+    description: cityDesc(c),
     canonical: `/markets/${c.slug}/`, current: "/markets/",
     schema: [crumbLd(trail), faqLd(faqs), { "@type": "Service", serviceType: "Commercial real estate brokerage", provider: { "@id": SITE + "/#org" }, areaServed: { "@type": "City", name: `${c.name}, AZ`, containedInPlace: { "@type": "AdministrativeArea", name: c.county } } }],
     body: `<section class="page-head"><div class="wrap">${crumbs(trail)}<h1>${esc(c.name)} commercial real estate</h1><p class="lede">${esc(c.summary)}</p></div></section>
@@ -203,7 +206,7 @@ for (const c of cities) {
 <div><h2>What we cover in ${esc(c.name)}</h2><p>We help with ${c.propertyFocus.map(esc).join(", ")} property in ${esc(c.name)}, for leasing and for sales. Here are the corridors we watch most closely.</p>
 <ul class="corridors">${c.corridors.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
 ${faqHtml(faqs)}</div>
-<aside><h2>Talk to us about ${esc(c.name)}</h2><p>${esc(cfg.agent.name)}, ${esc(cfg.agent.title)}<br>${esc(BRAND)}</p><p><a class="big-phone" href="${telHref}">${esc(cfg.agent.phone)}</a></p><p><a class="btn" href="${u("/contact/")}">Send your requirements</a></p></aside>
+<aside><h2>Talk to us about ${esc(c.name)}</h2><p>${esc(cfg.agent.name)}, ${esc(cfg.agent.title)}<br>${esc(BRAND)}</p><p><a class="big-phone" href="${telHref}">${esc(cfg.agent.phone)}</a></p><p><a class="btn" href="${u("/contact/")}">Send your requirements</a></p><p class="aside-link"><a href="${u("/valuations/")}">What is your ${esc(c.name)} property worth? Request a broker price opinion.</a></p></aside>
 </div></section>
 <section class="section" style="padding-top:0"><div class="wrap"><div class="section-head"><h2>${esc(c.name)} market insights</h2></div>${postList(cityPosts.slice(0, 9))}</div></section>
 ${ctaBand(c.name)}`
@@ -219,7 +222,7 @@ for (let i = 0; i < pages; i++) {
   const prev = i === 0 ? "" : (i === 1 ? "/blog/" : `/blog/page/${i}/`);
   const next = i + 1 < pages ? `/blog/page/${i + 2}/` : "";
   write(rel.slice(1) + "index.html", layout({
-    title: `Commercial Real Estate Insights for Phoenix & the East Valley${i ? ` (page ${i + 1})` : ""}`,
+    title: `Phoenix Commercial Real Estate News and Insights${i ? ` (page ${i + 1})` : ""}`,
     description: "Daily analysis of commercial real estate news and what it means for Phoenix, Scottsdale, Tempe, Mesa, Chandler, Gilbert, Queen Creek and San Tan Valley.",
     canonical: rel, current: "/blog/",
     schema: [crumbLd([["/", "Home"], ["/blog/", "Insights"]]), { "@type": "Blog", name: `${cfg.siteName} Market Insights`, url: abs("/blog/"), publisher: { "@id": SITE + "/#org" } }],
@@ -255,7 +258,7 @@ ${p.keyTakeaways?.length ? `<h2 style="font-size:1.3rem">Key takeaways</h2><ul c
 <div class="prose">${marked.parse(p.bodyMarkdown)}</div>
 ${p.faqs?.length ? faqHtml(p.faqs) : ""}
 ${p.source?.url ? `<p class="source">This analysis was prompted by reporting from ${esc(p.source.publisher || "an outside source")}: <a href="${esc(p.source.url)}" rel="nofollow noopener" target="_blank">${esc(p.source.title)}</a>. The commentary above is our own.</p>` : ""}
-<div class="author"><div class="mono" aria-hidden="true">${esc(cfg.agent.name.split(" ").map(s => s[0]).join(""))}</div><div><p><strong>${esc(cfg.agent.name)}</strong>, ${esc(cfg.agent.title)}, ${esc(BRAND)}</p><p>Commercial real estate across Phoenix and the East Valley. <a href="${telHref}">${esc(cfg.agent.phone)}</a></p></div></div>
+<div class="author"><div class="mono" aria-hidden="true">${esc(cfg.agent.name.split(" ").map(s => s[0]).join(""))}</div><div><p><strong>${esc(cfg.agent.name)}</strong>, ${esc(cfg.agent.title)}, ${esc(BRAND)}</p><p>Commercial real estate across Phoenix and the East Valley. <a href="${telHref}">${esc(cfg.agent.phone)}</a></p><p>Wondering what your property is worth? <a href="${u("/valuations/")}">Request a broker price opinion</a>.</p></div></div>
 </article></div>
 ${related.length ? `<section class="section"><div class="wrap"><div class="section-head"><h2>Related insights</h2></div>${postList(related)}</div></section>` : ""}
 ${ctaBand(c?.name)}`
@@ -276,13 +279,17 @@ write("about/index.html", layout({
 
 // Contact
 const formAction = cfg.formEndpoint || "";
+const hasPhoto = !!cfg.agent.photo && fs.existsSync(path.join(ROOT, "src", cfg.agent.photo));
+const contactEmbed = cfg.contactFormUrl ? cfg.contactFormUrl.replace(/\?.*$/, "") + "?embedded=true" : "";
+const agentLd = { "@type": "Person", "@id": SITE + "/#agent", name: cfg.agent.name, jobTitle: cfg.agent.title, telephone: "+1-" + cfg.agent.phone, worksFor: { "@id": SITE + "/#org" }, ...(hasPhoto ? { image: abs(cfg.agent.photo) } : {}) };
 write("contact/index.html", layout({
   title: `Contact ${BRAND}`, description: `Contact ${cfg.agent.name}, ${BRAND}, about commercial space in Phoenix and the East Valley. Call ${cfg.agent.phone}.`,
-  canonical: "/contact/", current: "/contact/", schema: [crumbLd([["/", "Home"], ["/contact/", "Contact"]])],
-  body: `<section class="page-head"><div class="wrap">${crumbs([["/", "Home"], ["/contact/", "Contact"]])}<h1>Tell us what you need</h1><p class="lede">The fastest way to reach us is a phone call. You can also send your requirements below.</p></div></section>
+  canonical: "/contact/", current: "/contact/", schema: [crumbLd([["/", "Home"], ["/contact/", "Contact"]]), { "@type": "ContactPage", url: abs("/contact/"), about: { "@id": SITE + "/#org" } }, agentLd],
+  body: `<section class="page-head"><div class="wrap">${crumbs([["/", "Home"], ["/contact/", "Contact"]])}<h1>Tell us what you need</h1><p class="lede">The fastest way to reach us is a phone call. You can also send your requirements with the form.</p></div></section>
 <section class="section"><div class="wrap contact-grid">
-<div><p><a class="big-phone" href="${telHref}">${esc(cfg.agent.phone)}</a></p><p>${esc(cfg.agent.name)}, ${esc(cfg.agent.title)}<br>${esc(BRAND)}<br>${esc(cfg.office.street)}, ${esc(cfg.office.city)}, ${cfg.office.state} ${cfg.office.zip}</p></div>
-<form ${formAction ? `action="${esc(formAction)}" method="POST"` : `onsubmit="event.preventDefault();this.querySelector('.form-note').textContent='Online requests are not connected yet. Please call ${esc(cfg.agent.phone)}.'"`}>
+<div class="contact-card">${hasPhoto ? `<img class="agent-photo" src="${u(cfg.agent.photo)}" width="640" height="640" alt="${esc(cfg.agent.name)}, ${esc(cfg.agent.title)}, ${esc(BRAND)}">` : ""}<p class="agent-name"><strong>${esc(cfg.agent.name)}</strong><br>${esc(cfg.agent.title)}<br>${esc(BRAND)}</p><p><a class="big-phone" href="${telHref}">${esc(cfg.agent.phone)}</a></p><p>${esc(cfg.office.street)}<br>${esc(cfg.office.city)}, ${cfg.office.state} ${cfg.office.zip}</p></div>
+${contactEmbed ? `<div class="bpo-form contact-form"><iframe src="${esc(contactEmbed)}" title="Contact: send your requirements" loading="lazy">Loading the contact form…</iframe>
+<p class="form-note">Form not loading? <a href="${esc(cfg.contactFormUrl)}" target="_blank" rel="noopener">Open it in a new tab</a> or call <a href="${telHref}">${esc(cfg.agent.phone)}</a>.</p></div>` : `<form ${formAction ? `action="${esc(formAction)}" method="POST"` : `onsubmit="event.preventDefault();this.querySelector('.form-note').textContent='Online requests are not connected yet. Please call ${esc(cfg.agent.phone)}.'"`}>
 <label for="n">Name</label><input id="n" name="name" autocomplete="name" required>
 <label for="p">Phone</label><input id="p" name="phone" type="tel" autocomplete="tel" required>
 <label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email">
@@ -290,7 +297,7 @@ write("contact/index.html", layout({
 <label for="t">I'm looking to</label><select id="t" name="intent"><option>Lease space</option><option>Buy property</option><option>Sell property</option><option>Lease out my property</option><option>Invest</option></select>
 <label for="d">Size, use and timing</label><textarea id="d" name="details" rows="4"></textarea>
 <button class="btn" type="submit">Send requirements</button><p class="form-note" role="status"></p>
-</form></div></section>`
+</form>`}</div></section>`
 }));
 
 // 404
@@ -305,11 +312,23 @@ const valUrls = buildValuations({ layout, write, u, abs, esc, crumbs, crumbLd, f
 
 // ---------- machine-readable files ----------
 const urls = ["/", "/markets/", "/blog/", "/about/", "/contact/", ...eduUrls, ...valUrls, ...cities.map(c => `/markets/${c.slug}/`), ...posts.map(p => `/blog/${p.slug}/`)];
-const lastmod = p => { const post = posts.find(x => `/blog/${x.slug}/` === p); return (post ? post.updated || post.date : new Date().toISOString()).slice(0, 10); };
+// Stable "last modified" dates for the sitemap: posts use their own date, pages that list posts use the newest
+// post they show, and everything else uses SITE_UPDATED. Bump SITE_UPDATED when page content changes site-wide.
+const SITE_UPDATED = "2026-12-14";
+const dayOf = p => (p.updated || p.date).slice(0, 10);
+const newest = list => list.reduce((m, p) => (dayOf(p) > m ? dayOf(p) : m), "");
+const lastmod = url => {
+  const post = posts.find(x => `/blog/${x.slug}/` === url);
+  if (post) return dayOf(post);
+  const city = cities.find(c => `/markets/${c.slug}/` === url);
+  const shown = url === "/" || url === "/blog/" ? newest(posts) : city ? newest(posts.filter(p => p.city === city.slug)) : "";
+  return shown > SITE_UPDATED ? shown : SITE_UPDATED;
+};
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(p => `<url><loc>${abs(p)}</loc><lastmod>${lastmod(p)}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 write("robots.txt", `# Search engines and AI assistants are welcome\nUser-agent: *\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Applebot-Extended\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 write("llms.txt", `# ${BRAND}\n\n> ${BRAND} is a commercial real estate team led by ${cfg.agent.name} (${cfg.agent.title}), phone ${cfg.agent.phone}, office at ${cfg.office.street}, ${cfg.office.city}, ${cfg.office.state} ${cfg.office.zip}. It serves tenants, landlords, buyers and investors in office, industrial, retail, medical office and land in ${cities.map(c => c.name).join(", ")}, Arizona.\n\n## Markets\n${cities.map(c => `- [${c.name} commercial real estate](${abs(`/markets/${c.slug}/`)}): ${c.summary}`).join("\n")}\n\n## Education\n${guides.map(g => `- [${g.title}](${abs(`/education/${g.slug}/`)}): ${g.answer}`).join("\n")}\n\n## Valuations\n- [Commercial property valuations and broker price opinions](${abs("/valuations/")}): Request a broker price opinion for a commercial property in ${cities.map(c => c.name).join(", ")}. A broker price opinion is not an appraisal; it is prepared on behalf of ${cfg.brokerage}.\n\n## Recent insights\n${posts.slice(0, 30).map(p => `- [${p.title}](${abs(`/blog/${p.slug}/`)}): ${p.quickAnswer}`).join("\n")}\n\n## Contact\n- [Contact page](${abs("/contact/")})\n`);
 write("feed.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${esc(cfg.siteName)} Market Insights</title><link>${SITE}/blog/</link><description>Commercial real estate analysis for Phoenix and the East Valley</description>\n${posts.slice(0, 30).map(p => `<item><title>${esc(p.title)}</title><link>${abs(`/blog/${p.slug}/`)}</link><guid>${abs(`/blog/${p.slug}/`)}</guid><pubDate>${new Date(p.date).toUTCString()}</pubDate><description>${esc(p.metaDescription)}</description></item>`).join("\n")}\n</channel></rss>\n`);
 if (cfg.customDomain) write("CNAME", cfg.customDomain + "\n");
+if (cfg.indexNowKey) write(`${cfg.indexNowKey}.txt`, cfg.indexNowKey); // IndexNow ownership file
 write(".nojekyll", "");
 console.log(`Built ${urls.length} pages (${posts.length} posts) into dist/`);
