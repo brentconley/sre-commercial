@@ -39,9 +39,20 @@ jobs:
         run: |
           node -e '
             const fs = require("fs"), path = require("path");
-            const files = JSON.parse(fs.readFileSync("bootstrap.json", "utf8"));
-            for (const [p, c] of Object.entries(files)) { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, c); }
-            console.log("Unpacked " + Object.keys(files).length + " files");'
+            (async () => {
+              const files = JSON.parse(fs.readFileSync("bootstrap.json", "utf8"));
+              for (const [p, c] of Object.entries(files)) {
+                fs.mkdirSync(path.dirname(p), { recursive: true });
+                if (c && typeof c === "object" && c.url) {   // {"url": "..."} downloads a file, such as a photo
+                  try {
+                    const r = await fetch(c.url);
+                    if (!r.ok) throw new Error("HTTP " + r.status);
+                    fs.writeFileSync(p, Buffer.from(await r.arrayBuffer()));
+                  } catch (e) { console.log("Could not download " + p + ": " + e.message); }
+                } else fs.writeFileSync(p, c);
+              }
+              console.log("Unpacked " + Object.keys(files).length + " files");
+            })().catch(e => { console.error(e); process.exit(1); });'
           git rm -q bootstrap.json
           git add -A
           git commit -m "Unpack starter site files"
@@ -90,3 +101,9 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Tell Bing and other search engines about updated pages (IndexNow)
+        continue-on-error: true
+        run: if [ -f scripts/indexnow.mjs ]; then node scripts/indexnow.mjs; fi
