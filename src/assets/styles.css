@@ -34,19 +34,19 @@ p{margin:0 0 var(--s2)}
 /* Header lockup: team and brokerage at equal size per ADRE guidance */
 .site-head{background:var(--slab);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 .site-head .wrap{display:flex;align-items:center;gap:var(--s3);min-height:72px;flex-wrap:wrap}
-.lockup{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;text-decoration:none;color:var(--basalt);font-size:1.25rem;font-weight:800;font-variation-settings:"wdth" 120;white-space:nowrap}
+.lockup{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;text-decoration:none;color:var(--basalt);font-size:1.25rem;font-weight:800;font-variation-settings:"wdth" 104;white-space:nowrap}
 .lockup .mark{width:30px;height:30px;margin-right:.35rem}
 .lockup .at{font-weight:500}
 .lockup .div{width:1px;height:26px;background:var(--basalt-2)}
 .lockup .brk{font-weight:800}
-.nav{display:flex;gap:var(--s3);margin-left:auto;align-items:center;flex-wrap:wrap}
-.nav a{color:var(--basalt);text-decoration:none;font-weight:600}
+.nav{display:flex;gap:1rem;margin-left:auto;align-items:center;flex-wrap:wrap}
+.nav a{color:var(--basalt);text-decoration:none;font-weight:600;font-variation-settings:"wdth" 90}
 .nav a:hover,.nav a[aria-current]{color:var(--verdigris)}
 .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.25rem;border-radius:3px;font-weight:700;text-decoration:none;border:2px solid var(--verdigris);background:var(--verdigris);color:#fff;font-family:var(--display);font-size:1rem;cursor:pointer}
 .btn:hover{background:var(--verdigris-deep);border-color:var(--verdigris-deep);color:#fff}
 .btn.ghost{background:transparent;color:var(--verdigris-deep)}
 .btn.ghost:hover{background:var(--verdigris);color:#fff}
-.nav a.btn{padding:.55rem 1rem;color:#fff}
+.nav a.btn{padding:.55rem .9rem;color:#fff}
 .nav a.btn:hover{color:#fff}
 
 /* Hero with mile-grid map */
@@ -218,3 +218,16 @@ a.flow-step:hover{border-color:var(--verdigris)}
 @media (max-width:600px){.site-head{position:static}}
 table.steps.lease td{text-align:left}
 #x-45,#x-180{font-size:1.35rem;line-height:1.3}
+
+/* Valuations: copy beside the embedded request form */
+.val-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--s5);align-items:start}
+.val-copy .prose{max-width:44rem}
+.bpo-form{background:#fff;border-top:4px solid var(--verdigris);padding:var(--s2) var(--s2) 0}
+.bpo-form iframe{display:block;width:100%;height:1260px;border:0}
+.bpo-form .form-note{padding:var(--s2) 0;margin:0;border-top:1px solid var(--line)}
+.bpo-disclosure{margin-top:var(--s4);padding:var(--s3);background:var(--slab);border:1px solid var(--line);border-left:4px solid var(--monsoon)}
+.bpo-disclosure h2{font-size:1.25rem;font-variation-settings:"wdth" 104}
+.bpo-disclosure p{font-family:var(--serif);font-size:1.02rem}
+.bpo-disclosure p:last-child{margin:0}
+@media (max-width:900px){.val-grid{grid-template-columns:1fr}.val-side{order:-1}}
+@media (max-width:600px){.bpo-form{padding:var(--s1) 0 0}.bpo-form iframe{height:1360px}}
