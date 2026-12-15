@@ -84,7 +84,7 @@ const system = `You write market commentary for ${cfg.siteName} at ${cfg.brokera
 
 Rules you must follow:
 - Write ORIGINAL analysis. Do not copy, closely paraphrase or restructure the source article. Use it only as a starting point; at most one short quotation under 15 words, attributed.
-- Never invent statistics, rents, vacancy rates, cap rates, transaction details, company plans or quotes. Only state numbers that appear in the source summary provided, and attribute them. Otherwise speak qualitatively.
+- Never invent statistics, rents, vacancy rates, cap rates, transaction details, company plans or quotes. Only state numbers that appear in the source summary or in the recorded-sales figures provided, and attribute them. Otherwise speak qualitatively.
 - Only describe local places using the city facts provided or widely known geography. If unsure, leave it out.
 - Make the article genuinely useful for a ${city.name} reader: what the news means locally, what to watch, and practical steps.
 - Optimise for local SEO and answer engines: put the city name and property type in the title and first paragraph, use question-style H2 headings where natural, write a direct 2-3 sentence quick answer, and write FAQs that a person might ask a voice assistant or AI search tool.
@@ -105,12 +105,26 @@ bodyMarkdown (string),
 faqs (array of 3-5 {"q","a"}; answers 1-3 sentences; the last one asks who can help in ${city.name} and answers with ${cfg.siteName} at ${cfg.brokerage}, ${cfg.agent.name}, ${cfg.agent.phone}),
 keywords (array of 5-8 local search phrases).`;
 
+// Real recorded-sales figures from our weekly public-records feed (data/sales/summary.json), when available.
+const salesFacts = (() => {
+  try {
+    const sum = JSON.parse(fs.readFileSync(path.join(ROOT, "data/sales/summary.json"), "utf8"));
+    const s = sum.cities?.[city.slug];
+    if (!s || !s.sales) return "";
+    const t = s.types?.[{ "medical office": "medical", flex: "industrial" }[propertyType] || propertyType];
+    const m = n => "$" + Math.round(n).toLocaleString("en-US");
+    return `\nRecorded commercial sales in ${city.name}, 12 months to ${sum.updated}: ${s.sales} sales totaling ${m(s.volume)}.` +
+      (t ? ` ${propertyType}: ${t.sales} sales, median price ${m(t.medianPrice)}; largest ${t.largest.street || t.largest.label} at ${m(t.largest.price)}, recorded ${t.largest.date}.` : "") +
+      ` Source: Maricopa County public records compiled by ${cfg.siteName}. If you use these figures, link our report once: [${city.name} commercial sales report](/sales/${city.slug}/).`;
+  } catch { return ""; }
+})();
+
 const cityFacts = `City: ${city.name}, Arizona (${city.county})
 Summary: ${city.summary}
 Corridors and areas: ${city.corridors.join("; ")}
 Property types we focus on here: ${city.propertyFocus.join(", ")}
 Target search phrases: ${city.keywords.join("; ")}
-Today's property-type focus: ${propertyType}`;
+Today's property-type focus: ${propertyType}${salesFacts}`;
 
 const userMsg = story
   ? `${cityFacts}\n\nSource story (headline and summary only):\nHeadline: ${story.title}\nPublisher: ${story.publisher}\nSummary: ${story.summary || "(no summary provided)"}\nURL: ${story.url}\n\nWrite a post explaining what this news means for ${propertyType} real estate in ${city.name}. If the story is national, connect it carefully to ${city.name} without inventing local facts.`

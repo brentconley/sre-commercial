@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { marked } from "marked";
 import { buildEducation, guides } from "./education.mjs";
 import { buildValuations } from "./valuations.mjs";
+import { buildSales } from "./sales.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "dist");
@@ -27,7 +28,15 @@ const relativize = (rel, html) => {
   return html.replace(/(href|src)="\/(?!\/)([^"#]*)(#[^"]*)?"/g, (m, a, p, h = "") =>
     `${a}="${up}${p === "" || p.endsWith("/") ? p + "index.html" : p}${h}"`);
 };
-const write = (rel, html) => { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, relativize(rel, html)); };
+const SITE_HOST = new URL(cfg.siteUrl).host.replace(/^www\./, "");
+// Links that leave the site pass no ranking credit: every outside link gets rel="nofollow noopener".
+const nofollow = html => html.replace(/<a\b([^>]*?)\shref="(https?:\/\/[^"]+)"([^>]*)>/g, (m, pre, href, post) => {
+  let host = ""; try { host = new URL(href).host.replace(/^www\./, ""); } catch {}
+  if (host === SITE_HOST) return m;
+  if (/\srel="/.test(pre + post)) return m.replace(/\srel="([^"]*)"/, (r, v) => ` rel="${[...new Set(`${v} nofollow noopener`.split(/\s+/).filter(Boolean))].join(" ")}"`);
+  return `<a${pre} href="${href}"${post} rel="nofollow noopener">`;
+});
+const write = (rel, html) => { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, relativize(rel, rel.endsWith(".html") ? nofollow(html) : html)); };
 const telHref = "tel:+1" + cfg.agent.phone.replace(/\D/g, "");
 const ld = obj => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
 const titleCase = s => s.replace(/\b\w/g, c => c.toUpperCase());
@@ -62,7 +71,7 @@ const lockup = `<a class="lockup" href="${u("/")}" aria-label="${esc(BRAND)}, ho
 function layout({ title, description, canonical, body, schema = [], current = "", ogType = "website" }) {
   // Keep titles near 60 characters: add the brand only when it fits. Google shows the site name separately.
   const fullTitle = title.includes(cfg.siteName) || title.length + BRAND.length + 3 > 62 ? title : `${title} | ${BRAND}`;
-  const nav = [["/markets/", "Markets"], ["/blog/", "Insights"], ["/education/", "Education"], ["/valuations/", "Valuations"], ["/about/", "About"], ["/contact/", "Contact"]]
+  const nav = [["/markets/", "Markets"], ["/sales/", "Sales"], ["/blog/", "Insights"], ["/education/", "Education"], ["/valuations/", "Valuations"], ["/contact/", "Contact"]]
     .map(([h, l]) => `<a href="${u(h)}"${current === h ? ' aria-current="page"' : ""}>${l}</a>`).join("");
   return `<!doctype html>
 <html lang="en-US">
@@ -92,7 +101,7 @@ ${ld({ "@context": "https://schema.org", "@graph": [org, { "@type": "WebSite", "
 <div>${lockup}<p style="margin-top:1rem">Commercial real estate across Phoenix and the East Valley. All brokerage services are provided through ${esc(cfg.brokerage)}.</p>
 <p>${esc(cfg.agent.name)}, ${esc(cfg.agent.title)}<br><a href="${telHref}">${esc(cfg.agent.phone)}</a>${cfg.agent.email ? `<br><a href="mailto:${esc(cfg.agent.email)}">${esc(cfg.agent.email)}</a>` : ""}<br>${esc(cfg.office.street)}, ${esc(cfg.office.city)}, ${cfg.office.state} ${cfg.office.zip}</p></div>
 <div><h3>Markets</h3><ul>${cities.map(c => `<li><a href="${u(`/markets/${c.slug}/`)}">${esc(c.name)}</a></li>`).join("")}</ul></div>
-<div><h3>Site</h3><ul><li><a href="${u("/blog/")}">Market insights</a></li><li><a href="${u("/education/")}">Education</a></li><li><a href="${u("/valuations/")}">Valuations and broker price opinions</a></li><li><a href="${u("/about/")}">About the team</a></li><li><a href="${u("/contact/")}">Contact</a></li><li><a href="${u("/feed.xml")}">RSS feed</a></li></ul></div>
+<div><h3>Site</h3><ul><li><a href="${u("/blog/")}">Market insights</a></li><li><a href="${u("/education/")}">Education</a></li><li><a href="${u("/sales/")}">Commercial sales reports</a></li><li><a href="${u("/valuations/")}">Valuations and broker price opinions</a></li><li><a href="${u("/about/")}">About the team</a></li><li><a href="${u("/contact/")}">Contact</a></li><li><a href="${u("/feed.xml")}">RSS feed</a></li></ul></div>
 </div>
 <p class="legal">© ${new Date().getFullYear()} ${esc(cfg.siteName)}. All real estate services provided through ${esc(cfg.brokerage)}. ${esc(cfg.siteName)} operates within ${esc(cfg.brokerage)} and is not a separate brokerage. Market commentary is general information, not legal, tax or investment advice. Equal Housing Opportunity.</p>
 </div></footer>
@@ -138,6 +147,10 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 fs.cpSync(path.join(ROOT, "src/assets"), path.join(OUT, "assets"), { recursive: true });
 const hasOg = fs.existsSync(path.join(OUT, "assets/og.png"));
+
+// Public sales reports (data/sales, refreshed weekly by scripts/fetch-sales.mjs)
+const sales = buildSales({ layout, write, u, abs, esc, crumbs, crumbLd, cfg, BRAND, SITE, telHref, cities, ROOT });
+const fmtM = n => n >= 1e9 ? `$${(n / 1e9).toFixed(2).replace(/\.?0+$/, "")} billion` : `$${(n / 1e6).toFixed(1).replace(/\.0$/, "")} million`;
 
 // Home
 write("index.html", layout({
@@ -208,6 +221,7 @@ for (const c of cities) {
 ${faqHtml(faqs)}</div>
 <aside><h2>Talk to us about ${esc(c.name)}</h2><p>${esc(cfg.agent.name)}, ${esc(cfg.agent.title)}<br>${esc(BRAND)}</p><p><a class="big-phone" href="${telHref}">${esc(cfg.agent.phone)}</a></p><p><a class="btn" href="${u("/contact/")}">Send your requirements</a></p><p class="aside-link"><a href="${u("/valuations/")}">What is your ${esc(c.name)} property worth? Request a broker price opinion.</a></p></aside>
 </div></section>
+${(() => { const xs = (sales.t12 || []).filter(t => t.city === c.slug); return xs.length ? `<section class="section" style="padding-top:0"><div class="wrap"><div class="value-band"><div><h2>${esc(c.name)} commercial sales</h2><p>${xs.length} commercial properties sold in ${esc(c.name)} in the last 12 months for ${fmtM(xs.reduce((s, t) => s + t.price, 0))}, based on recorded deeds. See prices, property types and every sale.</p></div><a class="btn" href="${u(`/sales/${c.slug}/`)}">${esc(c.name)} sales report</a></div></div></section>` : ""; })()}
 <section class="section" style="padding-top:0"><div class="wrap"><div class="section-head"><h2>${esc(c.name)} market insights</h2></div>${postList(cityPosts.slice(0, 9))}</div></section>
 ${ctaBand(c.name)}`
   }));
@@ -311,13 +325,14 @@ const eduUrls = buildEducation({ layout, write, u, abs, esc, crumbs, crumbLd, fa
 const valUrls = buildValuations({ layout, write, u, abs, esc, crumbs, crumbLd, faqLd, faqHtml, cfg, BRAND, SITE, telHref, cities });
 
 // ---------- machine-readable files ----------
-const urls = ["/", "/markets/", "/blog/", "/about/", "/contact/", ...eduUrls, ...valUrls, ...cities.map(c => `/markets/${c.slug}/`), ...posts.map(p => `/blog/${p.slug}/`)];
+const urls = ["/", "/markets/", "/blog/", "/about/", "/contact/", ...eduUrls, ...valUrls, ...sales.urls, ...cities.map(c => `/markets/${c.slug}/`), ...posts.map(p => `/blog/${p.slug}/`)];
 // Stable "last modified" dates for the sitemap: posts use their own date, pages that list posts use the newest
 // post they show, and everything else uses SITE_UPDATED. Bump SITE_UPDATED when page content changes site-wide.
 const SITE_UPDATED = "2026-12-14";
 const dayOf = p => (p.updated || p.date).slice(0, 10);
 const newest = list => list.reduce((m, p) => (dayOf(p) > m ? dayOf(p) : m), "");
 const lastmod = url => {
+  if (sales.lastmod.has(url)) return sales.lastmod.get(url);
   const post = posts.find(x => `/blog/${x.slug}/` === url);
   if (post) return dayOf(post);
   const city = cities.find(c => `/markets/${c.slug}/` === url);
@@ -326,7 +341,7 @@ const lastmod = url => {
 };
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(p => `<url><loc>${abs(p)}</loc><lastmod>${lastmod(p)}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 write("robots.txt", `# Search engines and AI assistants are welcome\nUser-agent: *\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Applebot-Extended\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
-write("llms.txt", `# ${BRAND}\n\n> ${BRAND} is a commercial real estate team led by ${cfg.agent.name} (${cfg.agent.title}), phone ${cfg.agent.phone}, office at ${cfg.office.street}, ${cfg.office.city}, ${cfg.office.state} ${cfg.office.zip}. It serves tenants, landlords, buyers and investors in office, industrial, retail, medical office and land in ${cities.map(c => c.name).join(", ")}, Arizona.\n\n## Markets\n${cities.map(c => `- [${c.name} commercial real estate](${abs(`/markets/${c.slug}/`)}): ${c.summary}`).join("\n")}\n\n## Education\n${guides.map(g => `- [${g.title}](${abs(`/education/${g.slug}/`)}): ${g.answer}`).join("\n")}\n\n## Valuations\n- [Commercial property valuations and broker price opinions](${abs("/valuations/")}): Request a broker price opinion for a commercial property in ${cities.map(c => c.name).join(", ")}. A broker price opinion is not an appraisal; it is prepared on behalf of ${cfg.brokerage}.\n\n## Recent insights\n${posts.slice(0, 30).map(p => `- [${p.title}](${abs(`/blog/${p.slug}/`)}): ${p.quickAnswer}`).join("\n")}\n\n## Contact\n- [Contact page](${abs("/contact/")})\n`);
+write("llms.txt", `# ${BRAND}\n\n> ${BRAND} is a commercial real estate team led by ${cfg.agent.name} (${cfg.agent.title}), phone ${cfg.agent.phone}, office at ${cfg.office.street}, ${cfg.office.city}, ${cfg.office.state} ${cfg.office.zip}. It serves tenants, landlords, buyers and investors in office, industrial, retail, medical office and land in ${cities.map(c => c.name).join(", ")}, Arizona.\n\n## Markets\n${cities.map(c => `- [${c.name} commercial real estate](${abs(`/markets/${c.slug}/`)}): ${c.summary}`).join("\n")}\n\n## Education\n${guides.map(g => `- [${g.title}](${abs(`/education/${g.slug}/`)}): ${g.answer}`).join("\n")}\n\n## Valuations\n- [Commercial property valuations and broker price opinions](${abs("/valuations/")}): Request a broker price opinion for a commercial property in ${cities.map(c => c.name).join(", ")}. A broker price opinion is not an appraisal; it is prepared on behalf of ${cfg.brokerage}.\n\n## Commercial sales data (updated weekly from public records)\n- [Phoenix-area commercial property sales](${abs("/sales/")})\n${cities.filter(c => sales.urls.includes(`/sales/${c.slug}/`)).map(c => `- [${c.name} commercial property sales](${abs(`/sales/${c.slug}/`)})`).join("\n")}\n\n## Recent insights\n${posts.slice(0, 30).map(p => `- [${p.title}](${abs(`/blog/${p.slug}/`)}): ${p.quickAnswer}`).join("\n")}\n\n## Contact\n- [Contact page](${abs("/contact/")})\n`);
 write("feed.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${esc(cfg.siteName)} Market Insights</title><link>${SITE}/blog/</link><description>Commercial real estate analysis for Phoenix and the East Valley</description>\n${posts.slice(0, 30).map(p => `<item><title>${esc(p.title)}</title><link>${abs(`/blog/${p.slug}/`)}</link><guid>${abs(`/blog/${p.slug}/`)}</guid><pubDate>${new Date(p.date).toUTCString()}</pubDate><description>${esc(p.metaDescription)}</description></item>`).join("\n")}\n</channel></rss>\n`);
 if (cfg.customDomain) write("CNAME", cfg.customDomain + "\n");
 if (cfg.indexNowKey) write(`${cfg.indexNowKey}.txt`, cfg.indexNowKey); // IndexNow ownership file

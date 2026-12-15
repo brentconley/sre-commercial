@@ -242,3 +242,27 @@ table.steps.lease td{text-align:left}
 .value-band h2{margin-bottom:.5rem}
 .value-band p{margin:0;max-width:40rem;color:var(--basalt-2)}
 .aside-link{font-weight:600}
+
+/* Sales reports */
+.report>h2{margin-top:var(--s5)}
+.report .answer{margin-bottom:var(--s3)}
+.table-wrap{overflow-x:auto;margin:.25rem 0 var(--s2);border:1px solid var(--line);background:#fff}
+table.sales{width:100%;border-collapse:collapse;font-size:.95rem}
+table.sales th,table.sales td{padding:.55rem .75rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.sales th{background:var(--slab);font-weight:700;white-space:nowrap}
+table.sales .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.sales tr:last-child td{border-bottom:0}
+table.sales td:first-child{white-space:nowrap}
+table.sales sup{color:var(--verdigris-deep);font-weight:700}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:var(--s2);margin:0 0 var(--s3)}
+.stat-row div{border-top:3px solid var(--verdigris);padding-top:.5rem}
+.stat-row dt{font-size:.9rem;color:var(--basalt-2)}
+.stat-row dd{margin:0;font-size:1.6rem;font-weight:800;font-variation-settings:"wdth" 112}
+.note{font-size:.88rem;color:var(--basalt-2)}
+.muted{color:var(--basalt-2);font-size:.9em}
+.download{display:flex;gap:var(--s3);align-items:center;flex-wrap:wrap;margin:var(--s3) 0}
+.week-list{columns:2 16rem;padding-left:1.2rem}
+.week-list li{margin-bottom:.35rem}
+.method{margin-top:var(--s5);padding-top:var(--s3);border-top:1px solid var(--line);max-width:52rem}
+.method h2{font-size:1.3rem}
+.method p{font-family:var(--serif)}
