@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-22",
  "window": {
-  "from": "2025-12-14",
-  "to": "2026-12-14"
+  "from": "2025-12-22",
+  "to": "2026-12-22"
  },
  "cities": {
   "phoenix": {
    "name": "Phoenix",
-   "sales": 792,
-   "volume": 4756680291,
+   "sales": 778,
+   "volume": 4559350016,
    "types": {
     "office": {
      "sales": 124,
-     "volume": 560882010,
-     "medianPrice": 1400750,
+     "volume": 568036395,
+     "medianPrice": 1400000,
      "largest": {
       "street": "4055 S Riverpoint Pkwy",
       "price": 51500000,
@@ -22,9 +22,9 @@
      }
     },
     "industrial": {
-     "sales": 211,
-     "volume": 1509399911,
-     "medianPrice": 2600000,
+     "sales": 200,
+     "volume": 1439859373,
+     "medianPrice": 2575000,
      "largest": {
       "street": "2875 S 7th Ave",
       "price": 104027814,
@@ -33,14 +33,14 @@
      }
     },
     "retail": {
-     "sales": 247,
-     "volume": 862945939,
+     "sales": 246,
+     "volume": 751768817,
      "medianPrice": 1700000,
      "largest": {
-      "street": "4849 E Roosevelt St",
-      "price": 88000000,
-      "date": "2025-12-18",
-      "label": "Commercial building"
+      "street": "6145 N 35th Ave",
+      "price": 59750000,
+      "date": "2026-09-30",
+      "label": "Shopping center"
      }
     },
     "medical": {
@@ -56,7 +56,7 @@
     },
     "multifamily": {
      "sales": 44,
-     "volume": 1023791965,
+     "volume": 1023391965,
      "medianPrice": 4976500,
      "largest": {
       "street": "2747 E Camelback Rd",
@@ -66,9 +66,9 @@
      }
     },
     "land": {
-     "sales": 86,
-     "volume": 347489949,
-     "medianPrice": 1197894,
+     "sales": 84,
+     "volume": 324122949,
+     "medianPrice": 1195394,
      "largest": {
       "street": "",
       "price": 67376129,
@@ -103,12 +103,12 @@
   "scottsdale": {
    "name": "Scottsdale",
    "sales": 169,
-   "volume": 1414410960,
+   "volume": 1452638960,
    "types": {
     "office": {
      "sales": 67,
-     "volume": 191374960,
-     "medianPrice": 1200000,
+     "volume": 221379960,
+     "medianPrice": 1225000,
      "largest": {
       "street": "14000 N Pima Rd",
       "price": 33000000,
@@ -128,9 +128,9 @@
      }
     },
     "retail": {
-     "sales": 37,
-     "volume": 205669033,
-     "medianPrice": 3300000,
+     "sales": 36,
+     "volume": 199282033,
+     "medianPrice": 3075000,
      "largest": {
       "street": "8104 E Thomas Rd",
       "price": 42000000,
@@ -150,9 +150,9 @@
      }
     },
     "multifamily": {
-     "sales": 4,
-     "volume": 11545000,
-     "medianPrice": 2950000,
+     "sales": 3,
+     "volume": 10555000,
+     "medianPrice": 3900000,
      "largest": {
       "street": "3212 N 70th St 1026",
       "price": 4655000,
@@ -161,9 +161,9 @@
      }
     },
     "land": {
-     "sales": 6,
-     "volume": 23431250,
-     "medianPrice": 4350000,
+     "sales": 7,
+     "volume": 24031250,
+     "medianPrice": 3700000,
      "largest": {
       "street": "16061 N 81st St",
       "price": 5600000,
@@ -172,9 +172,9 @@
      }
     },
     "hospitality": {
-     "sales": 7,
-     "volume": 372954665,
-     "medianPrice": 1159333,
+     "sales": 8,
+     "volume": 387954665,
+     "medianPrice": 1212833,
      "largest": {
       "street": "10600 E Crescent Moon Dr",
       "price": 366562000,
@@ -197,13 +197,13 @@
   },
   "tempe": {
    "name": "Tempe",
-   "sales": 104,
-   "volume": 605734055,
+   "sales": 102,
+   "volume": 603004055,
    "types": {
     "office": {
-     "sales": 25,
-     "volume": 122670650,
-     "medianPrice": 1575000,
+     "sales": 24,
+     "volume": 122140650,
+     "medianPrice": 1687500,
      "largest": {
       "street": "1821 W Rio Salado Pkwy",
       "price": 61500000,
@@ -223,9 +223,9 @@
      }
     },
     "retail": {
-     "sales": 25,
-     "volume": 137228325,
-     "medianPrice": 2765000,
+     "sales": 24,
+     "volume": 135028325,
+     "medianPrice": 2782500,
      "largest": {
       "street": "710 S Hardy Dr",
       "price": 32000000,
@@ -292,12 +292,12 @@
   },
   "mesa": {
    "name": "Mesa",
-   "sales": 238,
-   "volume": 1558598606,
+   "sales": 234,
+   "volume": 1504030377,
    "types": {
     "office": {
-     "sales": 32,
-     "volume": 84184178,
+     "sales": 34,
+     "volume": 86284178,
      "medianPrice": 965000,
      "largest": {
       "street": "1840 S Stapley Dr",
@@ -308,8 +308,8 @@
     },
     "industrial": {
      "sales": 42,
-     "volume": 495380378,
-     "medianPrice": 2075000,
+     "volume": 517058378,
+     "medianPrice": 2375000,
      "largest": {
       "street": "4310 S Sossaman Rd",
       "price": 135000000,
@@ -318,14 +318,14 @@
      }
     },
     "retail": {
-     "sales": 91,
-     "volume": 326554719,
+     "sales": 89,
+     "volume": 317961556,
      "medianPrice": 2333000,
      "largest": {
-      "street": "2050 E Baseline Rd",
-      "price": 36750000,
-      "date": "2025-12-16",
-      "label": "Shopping center"
+      "street": "1325 S Signal Butte Rd",
+      "price": 29600000,
+      "date": "2026-11-20",
+      "label": "Retail strip center"
      }
     },
     "medical": {
@@ -351,9 +351,9 @@
      }
     },
     "land": {
-     "sales": 25,
-     "volume": 79267846,
-     "medianPrice": 2079919,
+     "sales": 21,
+     "volume": 62864780,
+     "medianPrice": 1583688,
      "largest": {
       "street": "",
       "price": 15065078,
@@ -374,7 +374,7 @@
     },
     "special-purpose": {
      "sales": 22,
-     "volume": 244288385,
+     "volume": 190938385,
      "medianPrice": 1675000,
      "largest": {
       "street": "2415 S Signal Butte Rd",
@@ -387,8 +387,8 @@
   },
   "chandler": {
    "name": "Chandler",
-   "sales": 150,
-   "volume": 798289971,
+   "sales": 152,
+   "volume": 817252471,
    "types": {
     "office": {
      "sales": 15,
@@ -403,7 +403,7 @@
     },
     "industrial": {
      "sales": 86,
-     "volume": 354038185,
+     "volume": 367210685,
      "medianPrice": 400000,
      "largest": {
       "street": "6505 W Chandler Blvd",
@@ -413,8 +413,8 @@
      }
     },
     "retail": {
-     "sales": 24,
-     "volume": 71911874,
+     "sales": 26,
+     "volume": 75501874,
      "medianPrice": 1955000,
      "largest": {
       "street": "975 E Riggs Rd",
@@ -447,8 +447,8 @@
     },
     "land": {
      "sales": 14,
-     "volume": 59751932,
-     "medianPrice": 1519309,
+     "volume": 61951932,
+     "medianPrice": 2044309,
      "largest": {
       "street": "",
       "price": 16325000,
@@ -482,8 +482,8 @@
   },
   "gilbert": {
    "name": "Gilbert",
-   "sales": 98,
-   "volume": 1069694137,
+   "sales": 95,
+   "volume": 998420749,
    "types": {
     "office": {
      "sales": 21,
@@ -497,19 +497,19 @@
      }
     },
     "industrial": {
-     "sales": 18,
-     "volume": 165185600,
-     "medianPrice": 1450000,
+     "sales": 17,
+     "volume": 107050100,
+     "medianPrice": 1500000,
      "largest": {
-      "street": "4290 E Warner Rd",
-      "price": 78275000,
-      "date": "2025-12-19",
-      "label": "Warehouse"
+      "street": "1655 E Elliot Rd",
+      "price": 56128000,
+      "date": "2026-08-18",
+      "label": "Multi-use industrial"
      }
     },
     "retail": {
-     "sales": 28,
-     "volume": 248554040,
+     "sales": 26,
+     "volume": 239766152,
      "medianPrice": 3780500,
      "largest": {
       "street": "5052 S Power Rd",
@@ -519,9 +519,9 @@
      }
     },
     "medical": {
-     "sales": 8,
-     "volume": 84031053,
-     "medianPrice": 10240000,
+     "sales": 7,
+     "volume": 81521053,
+     "medianPrice": 10680000,
      "largest": {
       "street": "1675 E Melrose St 101",
       "price": 25125000,
@@ -541,9 +541,9 @@
      }
     },
     "land": {
-     "sales": 12,
-     "volume": 81215493,
-     "medianPrice": 3725000,
+     "sales": 13,
+     "volume": 95175493,
+     "medianPrice": 4250000,
      "largest": {
       "street": "",
       "price": 26750000,
@@ -551,15 +551,26 @@
       "label": "Vacant commercial land"
      }
     },
-    "special-purpose": {
-     "sales": 8,
-     "volume": 124300850,
-     "medianPrice": 4349500,
+    "hospitality": {
+     "sales": 1,
+     "volume": 36500000,
+     "medianPrice": 36500000,
      "largest": {
-      "street": "3333 E Morrison Ranch Pkwy",
-      "price": 52300000,
-      "date": "2025-12-18",
-      "label": "Care facility"
+      "street": "5275 E Baseline Rd",
+      "price": 36500000,
+      "date": "2026-11-19",
+      "label": "Hotel"
+     }
+    },
+    "special-purpose": {
+     "sales": 7,
+     "volume": 72000850,
+     "medianPrice": 4199000,
+     "largest": {
+      "street": "1510 N Monterey St",
+      "price": 40000000,
+      "date": "2026-09-24",
+      "label": "Private school"
      }
     }
    }
