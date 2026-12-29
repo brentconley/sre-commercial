@@ -1,16 +1,16 @@
 {
  "sources": {
   "maricopa": {
-   "checked": "2026-12-22",
-   "fetchedFrom": "2026-07-25",
-   "transactions": 562,
-   "newThisWeek": 37
+   "checked": "2026-12-29",
+   "fetchedFrom": "2026-08-01",
+   "transactions": 536,
+   "newThisWeek": 16
   },
   "pinal": {
    "reachable": false,
-   "checked": "2026-12-22",
+   "checked": "2026-12-29",
    "error": "fetch failed"
   }
  },
- "lastRun": "2026-12-22T14:16:35.023Z"
+ "lastRun": "2026-12-29T14:13:50.573Z"
 }

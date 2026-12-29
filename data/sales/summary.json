@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-29",
  "window": {
-  "from": "2025-12-22",
-  "to": "2026-12-22"
+  "from": "2025-12-29",
+  "to": "2026-12-29"
  },
  "cities": {
   "phoenix": {
    "name": "Phoenix",
-   "sales": 778,
-   "volume": 4559350016,
+   "sales": 763,
+   "volume": 4386278136,
    "types": {
     "office": {
-     "sales": 124,
-     "volume": 568036395,
+     "sales": 119,
+     "volume": 512805395,
      "medianPrice": 1400000,
      "largest": {
       "street": "4055 S Riverpoint Pkwy",
@@ -22,9 +22,9 @@
      }
     },
     "industrial": {
-     "sales": 200,
-     "volume": 1439859373,
-     "medianPrice": 2575000,
+     "sales": 199,
+     "volume": 1439844373,
+     "medianPrice": 2600000,
      "largest": {
       "street": "2875 S 7th Ave",
       "price": 104027814,
@@ -33,8 +33,8 @@
      }
     },
     "retail": {
-     "sales": 246,
-     "volume": 751768817,
+     "sales": 239,
+     "volume": 716847937,
      "medianPrice": 1700000,
      "largest": {
       "street": "6145 N 35th Ave",
@@ -44,9 +44,9 @@
      }
     },
     "medical": {
-     "sales": 35,
-     "volume": 104501464,
-     "medianPrice": 1675000,
+     "sales": 34,
+     "volume": 103276464,
+     "medianPrice": 1712500,
      "largest": {
       "street": "8921 W Thomas Rd",
       "price": 17000000,
@@ -55,9 +55,9 @@
      }
     },
     "multifamily": {
-     "sales": 44,
-     "volume": 1023391965,
-     "medianPrice": 4976500,
+     "sales": 41,
+     "volume": 940241965,
+     "medianPrice": 5203000,
      "largest": {
       "street": "2747 E Camelback Rd",
       "price": 125000000,
@@ -66,8 +66,8 @@
      }
     },
     "land": {
-     "sales": 84,
-     "volume": 324122949,
+     "sales": 86,
+     "volume": 325592949,
      "medianPrice": 1195394,
      "largest": {
       "street": "",
@@ -102,13 +102,13 @@
   },
   "scottsdale": {
    "name": "Scottsdale",
-   "sales": 169,
-   "volume": 1452638960,
+   "sales": 168,
+   "volume": 1453738960,
    "types": {
     "office": {
-     "sales": 67,
-     "volume": 221379960,
-     "medianPrice": 1225000,
+     "sales": 68,
+     "volume": 227529960,
+     "medianPrice": 1237500,
      "largest": {
       "street": "14000 N Pima Rd",
       "price": 33000000,
@@ -117,9 +117,9 @@
      }
     },
     "industrial": {
-     "sales": 34,
-     "volume": 119346821,
-     "medianPrice": 2050000,
+     "sales": 35,
+     "volume": 120546821,
+     "medianPrice": 2000000,
      "largest": {
       "street": "17250 E Hartford Dr",
       "price": 12134831,
@@ -128,8 +128,8 @@
      }
     },
     "retail": {
-     "sales": 36,
-     "volume": 199282033,
+     "sales": 34,
+     "volume": 195032033,
      "medianPrice": 3075000,
      "largest": {
       "street": "8104 E Thomas Rd",
@@ -150,9 +150,9 @@
      }
     },
     "multifamily": {
-     "sales": 3,
-     "volume": 10555000,
-     "medianPrice": 3900000,
+     "sales": 2,
+     "volume": 8555000,
+     "medianPrice": 4277500,
      "largest": {
       "street": "3212 N 70th St 1026",
       "price": 4655000,
@@ -197,8 +197,8 @@
   },
   "tempe": {
    "name": "Tempe",
-   "sales": 102,
-   "volume": 603004055,
+   "sales": 100,
+   "volume": 571304055,
    "types": {
     "office": {
      "sales": 24,
@@ -212,9 +212,9 @@
      }
     },
     "industrial": {
-     "sales": 31,
-     "volume": 160141159,
-     "medianPrice": 3600000,
+     "sales": 30,
+     "volume": 156541159,
+     "medianPrice": 3750000,
      "largest": {
       "street": "444 W Fairmont Dr",
       "price": 15700000,
@@ -223,9 +223,9 @@
      }
     },
     "retail": {
-     "sales": 24,
-     "volume": 135028325,
-     "medianPrice": 2782500,
+     "sales": 25,
+     "volume": 136478325,
+     "medianPrice": 2765000,
      "largest": {
       "street": "710 S Hardy Dr",
       "price": 32000000,
@@ -256,13 +256,13 @@
      }
     },
     "land": {
-     "sales": 2,
-     "volume": 5950000,
-     "medianPrice": 2975000,
+     "sales": 1,
+     "volume": 2400000,
+     "medianPrice": 2400000,
      "largest": {
-      "street": "4415 S Wendler Dr",
-      "price": 3550000,
-      "date": "2025-12-22",
+      "street": "323 S Roosevelt St 1005",
+      "price": 2400000,
+      "date": "2026-03-31",
       "label": "Vacant commercial land"
      }
     },
@@ -278,27 +278,27 @@
      }
     },
     "special-purpose": {
-     "sales": 5,
-     "volume": 34350000,
-     "medianPrice": 2500000,
+     "sales": 4,
+     "volume": 8350000,
+     "medianPrice": 2227500,
      "largest": {
-      "street": "1616 W Ruby Dr",
-      "price": 26000000,
-      "date": "2025-12-22",
-      "label": "Club or lodge"
+      "street": "3345 S Rural Rd",
+      "price": 3475000,
+      "date": "2026-10-27",
+      "label": "Private school"
      }
     }
    }
   },
   "mesa": {
    "name": "Mesa",
-   "sales": 234,
-   "volume": 1504030377,
+   "sales": 231,
+   "volume": 1563270529,
    "types": {
     "office": {
-     "sales": 34,
-     "volume": 86284178,
-     "medianPrice": 965000,
+     "sales": 33,
+     "volume": 86864430,
+     "medianPrice": 1000000,
      "largest": {
       "street": "1840 S Stapley Dr",
       "price": 48000000,
@@ -307,9 +307,9 @@
      }
     },
     "industrial": {
-     "sales": 42,
-     "volume": 517058378,
-     "medianPrice": 2375000,
+     "sales": 41,
+     "volume": 506966278,
+     "medianPrice": 2150000,
      "largest": {
       "street": "4310 S Sossaman Rd",
       "price": 135000000,
@@ -318,9 +318,9 @@
      }
     },
     "retail": {
-     "sales": 89,
-     "volume": 317961556,
-     "medianPrice": 2333000,
+     "sales": 88,
+     "volume": 311878556,
+     "medianPrice": 2235000,
      "largest": {
       "street": "1325 S Signal Butte Rd",
       "price": 29600000,
@@ -329,9 +329,9 @@
      }
     },
     "medical": {
-     "sales": 12,
-     "volume": 46162250,
-     "medianPrice": 3312500,
+     "sales": 11,
+     "volume": 41962250,
+     "medianPrice": 3075000,
      "largest": {
       "street": "1833 N Power Rd",
       "price": 11200000,
@@ -341,7 +341,7 @@
     },
     "multifamily": {
      "sales": 11,
-     "volume": 258377850,
+     "volume": 335912850,
      "medianPrice": 13390000,
      "largest": {
       "street": "2950 N Recker Rd",
@@ -373,9 +373,9 @@
      }
     },
     "special-purpose": {
-     "sales": 22,
-     "volume": 190938385,
-     "medianPrice": 1675000,
+     "sales": 23,
+     "volume": 192438385,
+     "medianPrice": 1500000,
      "largest": {
       "street": "2415 S Signal Butte Rd",
       "price": 62700000,
@@ -387,13 +387,13 @@
   },
   "chandler": {
    "name": "Chandler",
-   "sales": 152,
-   "volume": 817252471,
+   "sales": 151,
+   "volume": 793635016,
    "types": {
     "office": {
-     "sales": 15,
-     "volume": 77325415,
-     "medianPrice": 1900000,
+     "sales": 16,
+     "volume": 78827860,
+     "medianPrice": 1775000,
      "largest": {
       "street": "5520 W Chandler Blvd",
       "price": 30500000,
@@ -402,9 +402,9 @@
      }
     },
     "industrial": {
-     "sales": 86,
-     "volume": 367210685,
-     "medianPrice": 400000,
+     "sales": 84,
+     "volume": 354441785,
+     "medianPrice": 387500,
      "largest": {
       "street": "6505 W Chandler Blvd",
       "price": 59000000,
@@ -446,25 +446,14 @@
      }
     },
     "land": {
-     "sales": 14,
-     "volume": 61951932,
-     "medianPrice": 2044309,
+     "sales": 15,
+     "volume": 62600932,
+     "medianPrice": 1738618,
      "largest": {
       "street": "",
       "price": 16325000,
       "date": "2026-05-01",
       "label": "Vacant industrial land"
-     }
-    },
-    "hospitality": {
-     "sales": 1,
-     "volume": 13000000,
-     "medianPrice": 13000000,
-     "largest": {
-      "street": "1200 W Ocotillo Rd",
-      "price": 13000000,
-      "date": "2025-12-23",
-      "label": "Hotel"
      }
     },
     "special-purpose": {
@@ -482,13 +471,13 @@
   },
   "gilbert": {
    "name": "Gilbert",
-   "sales": 95,
-   "volume": 998420749,
+   "sales": 94,
+   "volume": 997620749,
    "types": {
     "office": {
-     "sales": 21,
-     "volume": 80307101,
-     "medianPrice": 1050000,
+     "sales": 20,
+     "volume": 79507101,
+     "medianPrice": 1075000,
      "largest": {
       "street": "3530 S Val Vista Dr",
       "price": 51500000,
@@ -578,7 +567,7 @@
   "queen-creek": {
    "name": "Queen Creek",
    "sales": 19,
-   "volume": 77648557,
+   "volume": 77173557,
    "types": {
     "retail": {
      "sales": 4,
@@ -615,7 +604,7 @@
     },
     "special-purpose": {
      "sales": 9,
-     "volume": 41252500,
+     "volume": 40777500,
      "medianPrice": 1037500,
      "largest": {
       "street": "20610 S Signal Butte Rd",
